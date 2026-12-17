@@ -84,11 +84,35 @@ const ADHI_SCATTER_NODES = [
   { x: 94, y: 89, size: 1.8, rot: -12, style: 'outline', weight: 700, op: 0.13, delay: 3.3 }
 ];
 
-const MELALI_SVG_LOGO = `<svg viewBox="0 0 120 84" width="28" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <rect x="2" y="2" width="116" height="80" rx="22" fill="#FF0000"/>
-  <path d="M26 64V20h15l19 20 19-20h15v44H79V41L60 61 41 41v23H26z" fill="#FFFFFF"/>
-  <path d="M51 34l18 11-18 11V34z" fill="#FF0000"/>
-</svg>`;
+function createMelaliSvgLogo() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 120 84');
+  svg.setAttribute('width', '28');
+  svg.setAttribute('height', '20');
+  svg.setAttribute('aria-hidden', 'true');
+
+  const rect = document.createElementNS(ns, 'rect');
+  rect.setAttribute('x', '2');
+  rect.setAttribute('y', '2');
+  rect.setAttribute('width', '116');
+  rect.setAttribute('height', '80');
+  rect.setAttribute('rx', '22');
+  rect.setAttribute('fill', '#FF0000');
+  svg.appendChild(rect);
+
+  const mPath = document.createElementNS(ns, 'path');
+  mPath.setAttribute('d', 'M26 64V20h15l19 20 19-20h15v44H79V41L60 61 41 41v23H26z');
+  mPath.setAttribute('fill', '#FFFFFF');
+  svg.appendChild(mPath);
+
+  const playPath = document.createElementNS(ns, 'path');
+  playPath.setAttribute('d', 'M51 34l18 11-18 11V34z');
+  playPath.setAttribute('fill', '#FF0000');
+  svg.appendChild(playPath);
+
+  return svg;
+}
 
 let bgElement = null;
 let isLoginActive = false;
@@ -104,12 +128,11 @@ function buildBackdropElement() {
 
   const orbLayer = document.createElement('div');
   orbLayer.className = 'melali-bg-orbs';
-  orbLayer.innerHTML = `
-    <div class="melali-orb melali-orb-1"></div>
-    <div class="melali-orb melali-orb-2"></div>
-    <div class="melali-orb melali-orb-3"></div>
-    <div class="melali-bg-grid"></div>
-  `;
+  ['melali-orb melali-orb-1', 'melali-orb melali-orb-2', 'melali-orb melali-orb-3', 'melali-bg-grid'].forEach((cls) => {
+    const d = document.createElement('div');
+    d.className = cls;
+    orbLayer.appendChild(d);
+  });
   root.appendChild(orbLayer);
 
   const scatterLayer = document.createElement('div');
@@ -133,12 +156,24 @@ function buildBackdropElement() {
 
   const topBadge = document.createElement('div');
   topBadge.className = 'melali-brand-pill';
-  topBadge.innerHTML = `${MELALI_SVG_LOGO}<span class="melali-brand-name">Melalitube</span>`;
+  topBadge.appendChild(createMelaliSvgLogo());
+  const brandName = document.createElement('span');
+  brandName.className = 'melali-brand-name';
+  brandName.textContent = 'Melalitube';
+  topBadge.appendChild(brandName);
   root.appendChild(topBadge);
 
   const creditBadge = document.createElement('div');
   creditBadge.className = 'melali-credit-pill';
-  creditBadge.innerHTML = `<span class="melali-credit-dot"></span><span>Crafted by <strong>Adhi</strong></span>`;
+  const dot = document.createElement('span');
+  dot.className = 'melali-credit-dot';
+  const creditText = document.createElement('span');
+  creditText.textContent = 'Crafted by ';
+  const strong = document.createElement('strong');
+  strong.textContent = 'Adhi';
+  creditText.appendChild(strong);
+  creditBadge.appendChild(dot);
+  creditBadge.appendChild(creditText);
   root.appendChild(creditBadge);
 
   bgElement = root;
@@ -266,9 +301,9 @@ function updateMelaliLoginUI() {
   if (!document.body) return;
 
   const { active, containers } = detectLoginScreen();
-  const bg = buildBackdropElement();
 
   if (active) {
+    const bg = buildBackdropElement();
     if (!document.body.contains(bg)) {
       document.body.insertBefore(bg, document.body.firstChild);
     }
@@ -286,8 +321,8 @@ function updateMelaliLoginUI() {
       document.body.classList.remove('melali-login-active');
       isLoginActive = false;
     }
-    if (bg.parentNode) {
-      bg.parentNode.removeChild(bg);
+    if (bgElement && bgElement.parentNode) {
+      bgElement.parentNode.removeChild(bgElement);
     }
   }
 }
@@ -399,4 +434,8 @@ function maybeRewriteTextObj(field) {
   }
 }
 
-initMelaliLoginUI();
+setTimeout(() => {
+  try {
+    initMelaliLoginUI();
+  } catch (e) {}
+}, 0);
