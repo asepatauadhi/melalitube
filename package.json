@@ -1,0 +1,24 @@
+{
+  "name": "melalitube",
+  "appName": "Melalitube",
+  "version": "2.0.3",
+  "description": "Melalitube — Rebranded & size-optimized YouTube TV client mod by Adhi.",
+  "packageType": "mods",
+  "websiteURL": "https://youtube.com/tv",
+  "main": "dist/melali.js",
+  "author": "Adhi",
+  "keys": [
+    "MediaPlayPause",
+    "MediaPlay",
+    "MediaPause",
+    "MediaStop",
+    "MediaFastForward",
+    "MediaRewind",
+    "MediaTrackNext",
+    "MediaTrackPrevious"
+  ],
+  "repository": {
+    "url": "https://github.com/asepatauadhi/melalitube"
+  },
+  "license": "GPL-3.0-only"
+}

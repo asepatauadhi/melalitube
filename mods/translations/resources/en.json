@@ -1,0 +1,332 @@
+{
+    "__contributors": [
+        "Adhi"
+    ],
+    "common": {
+        "back": "Back"
+    },
+    "settings": {
+        "options": {
+            "socialMedia": {
+                "title": "Melalitube Links & Repository",
+                "qrCodeScanMessage": "Scan the QR code below to open {{name}}.",
+                "announcements": "Announcements",
+                "group": "Group",
+                "website": "Website",
+                "githubSponsors": "GitHub"
+            },
+            "adBlock": "Melalitube AdBlocker (Block All Ads)",
+            "sponsorblock": {
+                "title": "Melalitube SponsorSkip (Skip Sponsors)",
+                "options": {
+                    "enableSB": "Enable Melalitube SponsorSkip",
+                    "manualSkip": "Manual Segment Skip Prompt",
+                    "segments": "Auto-Skip Segment Categories",
+                    "categories": {
+                        "sponsor": "Skip Paid Sponsor Segments",
+                        "intro": "Skip Video Intro / Intermission",
+                        "outro": "Skip Endcards / Outro Credits",
+                        "interaction": "Skip Like & Subscribe Reminders",
+                        "selfpromo": "Skip Unpaid Self-Promotion",
+                        "preview": "Skip Preview / Recap Clips",
+                        "filler": "Skip Off-Topic Tangents / Jokes",
+                        "music_offtopic": "Skip Non-Music Sections in Music Videos",
+                        "highlights": "Enable Jump to Highlight"
+                    },
+                    "showSBToasts": "Show Melalitube SponsorSkip Notifications"
+                }
+            },
+            "dearrow": {
+                "title": "Melalitube Clean Titles & Thumbnails (DeArrow)",
+                "options": {
+                    "enableDA": "Enable Clean Non-Clickbait Titles",
+                    "enableDAThumbnails": "Enable Clean Accurate Thumbnails"
+                }
+            },
+            "misc": {
+                "title": "Melalitube Extra Features (Login, Shorts, Feed)",
+                "options": {
+                    "endScreenCards": "Hide Video End Screen Cards",
+                    "youThereRenderer": "Enable 'Are you still watching?' Prompt",
+                    "paidPromoOverlay": "Show 'Includes Paid Promotion' Badge",
+                    "whosWatching": {
+                        "title": "Startup Login Screen (\"nyen kel melali jani?\")",
+                        "options": {
+                            "enableWW": "Show Startup Login Screen on Launch",
+                            "permaEnableWW": "Always Show Startup Login Screen",
+                            "enableWWOnExit": "Show Login Screen on App Exit"
+                        }
+                    },
+                    "fixUI": "Smooth UI & Full Animation Mode",
+                    "hqThumbnails": "High Quality Video Thumbnails",
+                    "longPress": "Long-Press Video Options Menu",
+                    "shorts": "Show YouTube Shorts",
+                    "videoPreviews": "Auto-Play Video Previews on Focus",
+                    "ttWelcomeMsg": "Show Melalitube Welcome Notification",
+                    "guestSignInReminder": "Show Guest Sign-In Reminder",
+                    "reloadHomeOnStartup": "Refresh Home Feed on Startup"
+                }
+            },
+            "subtitles": {
+                "title": "Melalitube Subtitles & Caption Style",
+                "options": {
+                    "showLocalSubtitle": "Prioritize Local Language Subtitles",
+                    "showHiddenSubtitles": "Unlock All Hidden Subtitle Languages",
+                    "persistCaptionStyle": "Remember Custom Caption Style"
+                }
+            },
+            "videoPlayer": {
+                "title": "Melalitube Video Player (Quality, Speed & Codec)",
+                "subtitle": "Customize playback controls, resolution, speed & codec",
+                "options": {
+                    "patching": {
+                        "title": "Melalitube Player Buttons & Controls",
+                        "options": {
+                            "enableVPUIPatching": "Enable Custom Player Controls",
+                            "previousNextBtns": "Show Previous & Next Track Buttons",
+                            "showSuperThxBtn": "Show Super Thanks / Shopping Button",
+                            "showAIAskBtn": "Show AI Ask Button",
+                            "showSpeedCtrlBtn": "Show Playback Speed Button",
+                            "addMPBtn": "Show Mini Player Button",
+                            "swapMPWithPIP": "Use Picture-in-Picture Instead of Mini Player"
+                        }
+                    },
+                    "preferredVideoQuality": {
+                        "title": "Default Video Resolution",
+                        "subtitle": "Automatically select preferred video resolution when playback starts"
+                    },
+                    "speedSettings": {
+                        "title": "Playback Speed Step Increment",
+                        "subtitle": "Set the step size when adjusting playback speed"
+                    },
+                    "preferredVideoCodec": {
+                        "title": "Preferred Video Codec (AV1 / VP9 / H.264)",
+                        "subtitle": "Choose the preferred video codec for smoother playback"
+                    },
+                    "afr": "Auto Frame Rate Matching (AFR)",
+                    "afrPauseDuration": {
+                        "title": "Auto Frame Rate Sync Pause",
+                        "subtitle": "Pause duration (in seconds) while display switches refresh rate"
+                    },
+                    "codecAny": "Any (Automatic)",
+                    "qualityAuto": "Auto",
+                    "hideRelatedVideosPlayer": "Hide Related Videos Row in Player"
+                }
+            },
+            "time": {
+                "second": "{{count}} second",
+                "seconds": "{{count}} seconds",
+                "minute": "{{count}} minute",
+                "minutes": "{{count}} minutes"
+            },
+            "uiSettings": {
+                "title": "Melalitube Interface & Navigation UI",
+                "subtitle": "Customize sidebar, clock, thumbnails & screen dimming",
+                "options": {
+                    "hideWatchedVideos": {
+                        "title": "Hide Already Watched Videos",
+                        "options": {
+                            "enableHideWatchedVideos": "Enable Hide Watched Videos",
+                            "watchedVideosThreshold": {
+                                "title": "Watched Percentage Threshold",
+                                "subtitle": "Hide videos watched past this percentage"
+                            },
+                            "setPagesToHideWatchedVideos": "Select Pages to Hide Watched Videos"
+                        }
+                    },
+                    "screenDimming": {
+                        "title": "Idle Screen Dimming (OLED Burn-In Saver)",
+                        "options": {
+                            "enableScreenDimming": "Enable Automatic Screen Dimming",
+                            "dimmingTimeout": {
+                                "title": "Inactivity Dimming Delay",
+                                "subtitle": "Seconds of inactivity before screen dims"
+                            },
+                            "dimmingOpacity": {
+                                "title": "Dimming Darkness Level",
+                                "subtitle": "Set how dark the screen dims when idle"
+                            }
+                        }
+                    },
+                    "disableSidebarContents": {
+                        "title": "Hide Sidebar Menu Items",
+                        "subtitle": "Select sidebar tabs you want to hide"
+                    },
+                    "sortSidebarContents": {
+                        "title": "Reorder Sidebar Menu Items",
+                        "subtitle": "Arrange sidebar tabs in your preferred order",
+                        "moveUp": {
+                            "title": "Move Up",
+                            "subtitle": "Move this item higher in the sidebar"
+                        },
+                        "moveDown": {
+                            "title": "Move Down",
+                            "subtitle": "Move this item lower in the sidebar"
+                        },
+                        "addToSidebar": "Pin Channel to Sidebar",
+                        "removeFromSidebar": "Remove Channel from Sidebar"
+                    },
+                    "launchToOnStartup": {
+                        "title": "Default Startup Page",
+                        "subtitle": "Choose which page Melalitube opens first on launch"
+                    },
+                    "categories": {
+                        "search": "Search",
+                        "home": "Home",
+                        "sports": "Sports",
+                        "news": "News",
+                        "music": "Music",
+                        "podcasts": "Podcasts",
+                        "moviesAndTv": "Movies & TV",
+                        "live": "Live",
+                        "gaming": "Gaming",
+                        "subscriptions": "Subscriptions",
+                        "library": "Library",
+                        "more": "More",
+                        "shorts": "Shorts",
+                        "searchResults": "Search Results"
+                    },
+                    "sortSubscriptionsByAlphabet": "Sort Subscriptions A–Z",
+                    "disableChannelsOnSidebar": "Hide Pinned Channels on Sidebar",
+                    "clock": {
+                        "title": "On-Screen Digital Clock",
+                        "subtitle": "Show live clock overlay in the corner",
+                        "options": {
+                            "enableClock": "Enable On-Screen Clock",
+                            "isClock12HourFormat": "Use 12-Hour Clock Format",
+                            "clockShowSeconds": "Show Seconds",
+                            "clockHideWhenVideoPlaying": "Auto-Hide Clock During Playback"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "Disable Thumbnail Zoom on Focus",
+                    "enableShrinkingThumbnails": "Compact Thumbnail Grid Mode"
+                }
+            },
+            "updater": {
+                "title": "Melalitube App Updater",
+                "menuSubtitle": "Check for new Melalitube builds from Adhi's GitHub",
+                "versionSubtitle": "Current version: {{version}} • by Adhi",
+                "options": {
+                    "checkForUpdates": "Check for Melalitube Updates Now",
+                    "checkForUpdatesOnStartup": "Auto-Check Updates on Startup"
+                },
+                "updateAvailable": {
+                    "title": "Melalitube Update Available",
+                    "subtitle": "New Melalitube version {{latestVersion}} is ready (current: {{currentVersion}})"
+                },
+                "releaseDate": "Release Date: {{date}}",
+                "updateNow": {
+                    "title": "Download & Update Now",
+                    "subtitle": "Install the latest Melalitube APK."
+                },
+                "remindLater": {
+                    "title": "Remind Me Later",
+                    "subtitle": "Skip update check for 24 hours."
+                },
+                "upToDate": {
+                    "title": "Melalitube is Up to Date",
+                    "subtitle": "You are running the latest Melalitube ({{version}}) by Adhi."
+                },
+                "checkFailed": {
+                    "title": "Melalitube Update Check Failed",
+                    "subtitle": "Could not reach GitHub releases."
+                },
+                "downloading": {
+                    "title": "Downloading Melalitube Update",
+                    "subtitle": "Downloading latest APK, please wait..."
+                }
+            }
+        },
+        "ttSettings": {
+            "title": "Melalitube Settings",
+            "madeByText": "Made & Modified by Adhi ❤️",
+            "summary": "Open Melalitube Settings & Features (by Adhi)"
+        },
+        "supportTT": {
+            "title": "About & Credits — Melalitube",
+            "subtitle": "❤️ Created & Customized by Adhi",
+            "content": {
+                "1": "Melalitube — Optimized & Rebranded Edition by Adhi.",
+                "2": "Lead Modder & UI Designer: Adhi (github.com/asepatauadhi)",
+                "3": "Features: Melalitube AdBlocker, SponsorSkip, Clean Titles, Custom Player Controls, Modern Startup Login UI.",
+                "4": "Repository & Updates: https://github.com/asepatauadhi/melalitube",
+                "5": "Engine: Size-optimized Cobalt runtime with Melalitube userscript.",
+                "6": "Thank you for using Melalitube by Adhi! — nyen kel melali jani?"
+            }
+        }
+    },
+    "welcomeMsg": {
+        "title": "Welcome to Melalitube",
+        "subtitle": "Mod by Adhi • Open Settings → Melalitube Settings to customize features."
+    },
+    "sponsorblock": {
+        "segments": {
+            "sponsor": "sponsored segment",
+            "intro": "intro",
+            "outro": "outro",
+            "interaction": "interaction reminder",
+            "selfpromo": "self-promotion",
+            "preview": "recap or preview",
+            "filler": "tangents",
+            "music_offtopic": "non-music part",
+            "poi_highlight": "highlight"
+        },
+        "toasts": {
+            "skipping": "Melalitube skipped {{segment}}",
+            "notSkipping": "Not skipping {{segment}} (skipped {{count}} times)",
+            "skip": "Skip {{segment}}",
+            "skipToHighlight": "Jump to highlight"
+        }
+    },
+    "player": {
+        "playbackSpeed": {
+            "title": "Melalitube Playback Speed",
+            "button": "Speed Controls",
+            "fixStuttering": "Fix stuttering (1.0001x)"
+        },
+        "miniPlayer": "Mini Player",
+        "pictureInPicture": "Picture in Picture",
+        "previous": "Previous",
+        "next": "Next",
+        "withTizenTube": "with Melalitube",
+        "share": {
+            "title": "Share",
+            "button": "Share",
+            "qrCodeScanMessage": "Scan the QR code below to share this video."
+        },
+        "screenOff": "Turn off screen",
+        "chapters": {
+            "title": "Chapters",
+            "enterNudge": "To view chapters, press the up arrow button",
+            "navNudge": "Navigate between chapters",
+            "navNudgeA11y": "Press the left or right arrow button to navigate between chapters"
+        },
+        "queue": {
+            "title": "Queued Videos",
+            "clear": "Clear Queue"
+        },
+        "subtitles": {
+            "otherLanguages": "Melalitube Extra Languages"
+        }
+    },
+    "videoMenu": {
+        "notInterested": "Not interested",
+        "dontRecommendChannel": "Don't recommend channel",
+        "play": "Play",
+        "saveToWatchLater": "Save to Watch Later",
+        "removeFromWatchLater": "Remove from Watch Later",
+        "saveToPlaylist": "Save to Playlist",
+        "addToQueue": "Add to Queue",
+        "goToChannel": "Go To Channel",
+        "videoOptions": "Melalitube Video Options"
+    },
+    "toasts": {
+        "videoAddedToQueue": "Video added to Melalitube queue.",
+        "videoQueueCleared": "Melalitube video queue cleared.",
+        "feedbackSent": "Feedback sent.",
+        "sidebarContentsUpdated": {
+            "title": "Sidebar Updated",
+            "subtitle": "Melalitube sidebar layout has been updated."
+        }
+    }
+}

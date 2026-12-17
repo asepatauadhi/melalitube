@@ -1,0 +1,118 @@
+name: Build Melalitube APK
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag (e.g. v2.0.3)"
+        required: false
+        default: "v2.0.3"
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build Melalitube userscript (dist/melali.js)
+        working-directory: mods
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          ls -lh ../dist/melali.js
+
+      - name: Setup Python & Pillow
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: python3 -m pip install --upgrade pillow
+
+      - name: Setup Java 17 & Android Build Tools
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Expose Android SDK build-tools on PATH
+        run: |
+          BUILD_TOOLS_DIR=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          echo "Using Android build-tools: $BUILD_TOOLS_DIR"
+          echo "$BUILD_TOOLS_DIR" >> "$GITHUB_PATH"
+
+      - name: Download base Cobalt ARM APK (v2.0.3)
+        run: |
+          curl -fSL \
+            "https://github.com/reisxd/TizenTubeCobalt/releases/download/v2.0.3/cobalt-arm.apk" \
+            -o cobalt-arm.apk
+          ls -lh cobalt-arm.apk
+
+      - name: Build optimized & rebranded Melalitube APK
+        run: |
+          mkdir -p out previews
+          python3 scripts/build_melalitube_apk.py \
+            --input cobalt-arm.apk \
+            --logo assets/melalitube-logo-source.jpg \
+            --output out/Melalitube-arm.apk \
+            --keystore melalitube-release.jks \
+            --preview-dir previews
+
+      - name: Verify built APK with aapt & apksigner
+        run: |
+          aapt dump badging out/Melalitube-arm.apk | head -n 30
+          aapt dump xmltree out/Melalitube-arm.apk AndroidManifest.xml | grep -E "package=|label|extractNativeLibs|debuggable|fileprovider"
+          apksigner verify --verbose out/Melalitube-arm.apk
+          ls -lh cobalt-arm.apk out/Melalitube-arm.apk
+
+      - name: Upload Melalitube APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Melalitube-arm-apk
+          path: |
+            out/Melalitube-arm.apk
+            previews/*.png
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.inputs.release_tag || 'v2.0.3' }}"
+          if [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+          fi
+          ORIG_MB=$(python3 -c "import os; print(f'{os.path.getsize(\"cobalt-arm.apk\")/1024/1024:.2f}')")
+          NEW_MB=$(python3 -c "import os; print(f'{os.path.getsize(\"out/Melalitube-arm.apk\")/1024/1024:.2f}')")
+          NOTES=$(cat <<EOF
+          # Melalitube ${TAG} — by Adhi
+
+          **Modifikasi, Rebrand & Optimasi Ukuran oleh Adhi**
+
+          ### Perubahan Utama
+          - **Optimasi Ukuran APK**: Dikecilkan dari **${ORIG_MB} MB** → **${NEW_MB} MB** (kompresi native library `.so` + `extractNativeLibs="true"`, aset PNG teroptimasi, tanpa membuang fitur/codec inti).
+          - **Rebrand Penuh ke Melalitube**: Nama aplikasi **Melalitube**, package ID `com.adhi.melalitube`, ikon launcher, banner Android TV, & splash logo baru.
+          - **UI Layar Awal Login Modern**: Background gelap modern dengan banyak teks **"Adhi"** tersebar secara artistik & teks login diganti menjadi **"nyen kel melali jani?"**.
+          - **Nama Fitur Diperjelas & Rebrand Melalitube**: Melalitube AdBlocker, Melalitube SponsorSkip, Melalitube Judul & Thumbnail Bersih (DeArrow), Melalitube Pemutar Video, Melalitube Subtitle, Melalitube Tampilan & Navigasi UI, dll.
+          - **Kredit & Updater**: Kredit penuh untuk **Adhi** dengan updater otomatis dari repositori ini.
+          EOF
+          )
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/Melalitube-arm.apk --clobber
+            gh release edit "$TAG" --title "Melalitube ${TAG} (by Adhi)" --notes "$NOTES"
+          else
+            gh release create "$TAG" out/Melalitube-arm.apk --title "Melalitube ${TAG} (by Adhi)" --notes "$NOTES"
+          fi

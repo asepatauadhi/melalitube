@@ -1,0 +1,9 @@
+packets/
+node_modules/
+mods/node_modules/
+*.wgt
+*.apk
+*.jks
+out/
+previews/
+.sign

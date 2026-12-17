@@ -1,0 +1,332 @@
+{
+    "__contributors": [
+        "Adhi"
+    ],
+    "common": {
+        "back": "Kembali"
+    },
+    "settings": {
+        "options": {
+            "socialMedia": {
+                "title": "Tautan & Repositori Melalitube",
+                "qrCodeScanMessage": "Pindai kode QR di bawah ini untuk membuka {{name}}.",
+                "announcements": "Pengumuman",
+                "group": "Grup",
+                "website": "Situs Web",
+                "githubSponsors": "GitHub"
+            },
+            "adBlock": "Melalitube AdBlocker (Blokir Semua Iklan)",
+            "sponsorblock": {
+                "title": "Melalitube SponsorSkip (Lewati Sponsor)",
+                "options": {
+                    "enableSB": "Aktifkan Melalitube SponsorSkip",
+                    "manualSkip": "Lewati Segmen Sponsor Secara Manual",
+                    "segments": "Kategori Segmen yang Dilewati Otomatis",
+                    "categories": {
+                        "sponsor": "Lewati Segmen Sponsor Berbayar",
+                        "intro": "Lewati Intro / Pembukaan Video",
+                        "outro": "Lewati Outro / Layar Kredit Akhir",
+                        "interaction": "Lewati Pengingat Like & Subscribe",
+                        "selfpromo": "Lewati Promosi Diri / Merch",
+                        "preview": "Lewati Cuplikan / Rekap Video",
+                        "filler": "Lewati Obrolan OOT / Lelucon",
+                        "music_offtopic": "Lewati Bagian Non-Musik di Video Musik",
+                        "highlights": "Aktifkan Lompat ke Sorotan Utama"
+                    },
+                    "showSBToasts": "Tampilkan Notifikasi Melalitube SponsorSkip"
+                }
+            },
+            "dearrow": {
+                "title": "Melalitube Judul & Thumbnail Bersih (DeArrow)",
+                "options": {
+                    "enableDA": "Aktifkan Judul Anti-Clickbait",
+                    "enableDAThumbnails": "Aktifkan Thumbnail Akurat & Bersih"
+                }
+            },
+            "misc": {
+                "title": "Melalitube Fitur Tambahan (Login, Shorts, Feed)",
+                "options": {
+                    "endScreenCards": "Sembunyikan Kartu Rekomendasi Akhir Video",
+                    "youThereRenderer": "Aktifkan Prompt 'Masih menonton?'",
+                    "paidPromoOverlay": "Tampilkan Label 'Mengandung Promosi Berbayar'",
+                    "whosWatching": {
+                        "title": "Layar Login Awal (\"nyen kel melali jani?\")",
+                        "options": {
+                            "enableWW": "Tampilkan Layar Login Saat Membuka Aplikasi",
+                            "permaEnableWW": "Selalu Tampilkan Layar Login Awal",
+                            "enableWWOnExit": "Tampilkan Layar Login Saat Keluar Aplikasi"
+                        }
+                    },
+                    "fixUI": "Perbaiki Animasi & Tampilan UI Halus",
+                    "hqThumbnails": "Thumbnail Video Resolusi Tinggi",
+                    "longPress": "Menu Opsi Video dengan Tekan Lama",
+                    "shorts": "Tampilkan Video Shorts",
+                    "videoPreviews": "Putar Pratinjau Video Otomatis saat Disorot",
+                    "ttWelcomeMsg": "Tampilkan Notifikasi Selamat Datang Melalitube",
+                    "guestSignInReminder": "Tampilkan Pengingat Login Mode Tamu",
+                    "reloadHomeOnStartup": "Muat Ulang Beranda Otomatis saat Dibuka"
+                }
+            },
+            "subtitles": {
+                "title": "Melalitube Subtitle & Gaya Teks",
+                "options": {
+                    "showLocalSubtitle": "Prioritaskan Subtitle Bahasa Lokal",
+                    "showHiddenSubtitles": "Tampilkan Semua Bahasa Subtitle Tersembunyi",
+                    "persistCaptionStyle": "Simpan Gaya & Ukuran Subtitle Secara Permanen"
+                }
+            },
+            "videoPlayer": {
+                "title": "Melalitube Pemutar Video (Kualitas, Kecepatan & Codec)",
+                "subtitle": "Atur kontrol pemutar, resolusi default, kecepatan & codec video",
+                "options": {
+                    "patching": {
+                        "title": "Tombol & Kontrol Pemutar Melalitube",
+                        "options": {
+                            "enableVPUIPatching": "Aktifkan Kontrol Pemutar Kustom Melalitube",
+                            "previousNextBtns": "Tampilkan Tombol Video Sebelumnya & Berikutnya",
+                            "showSuperThxBtn": "Tampilkan Tombol Super Thanks & Belanja",
+                            "showAIAskBtn": "Tampilkan Tombol Tanya AI",
+                            "showSpeedCtrlBtn": "Tampilkan Tombol Pengatur Kecepatan",
+                            "addMPBtn": "Tampilkan Tombol Pemutar Mini",
+                            "swapMPWithPIP": "Ganti Tombol Mini Player ke Picture-in-Picture (PiP)"
+                        }
+                    },
+                    "preferredVideoQuality": {
+                        "title": "Resolusi Video Default",
+                        "subtitle": "Pilih resolusi video otomatis yang diterapkan saat memutar video"
+                    },
+                    "speedSettings": {
+                        "title": "Kelipatan Pengaturan Kecepatan Putar",
+                        "subtitle": "Atur kelipatan kenaikan kecepatan pemutaran video"
+                    },
+                    "preferredVideoCodec": {
+                        "title": "Codec Video Pilihan (AV1 / VP9 / H.264)",
+                        "subtitle": "Pilih codec video pilihan untuk pemutaran paling lancar"
+                    },
+                    "afr": "Penyesuaian Frame Rate Otomatis (AFR)",
+                    "afrPauseDuration": {
+                        "title": "Durasi Jeda Sinkronisasi Frame Rate",
+                        "subtitle": "Atur durasi jeda (detik) saat layar menyesuaikan refresh rate"
+                    },
+                    "codecAny": "Otomatis (Semua Codec)",
+                    "qualityAuto": "Otomatis",
+                    "hideRelatedVideosPlayer": "Sembunyikan Daftar Video Terkait di Pemutar"
+                }
+            },
+            "time": {
+                "second": "{{count}} detik",
+                "seconds": "{{count}} detik",
+                "minute": "{{count}} menit",
+                "minutes": "{{count}} menit"
+            },
+            "uiSettings": {
+                "title": "Melalitube Tampilan & Navigasi UI",
+                "subtitle": "Atur sidebar, jam layar, thumbnail & peredupan layar",
+                "options": {
+                    "hideWatchedVideos": {
+                        "title": "Sembunyikan Video yang Sudah Ditonton",
+                        "options": {
+                            "enableHideWatchedVideos": "Aktifkan Sembunyikan Video Sudah Ditonton",
+                            "watchedVideosThreshold": {
+                                "title": "Batas Persentase Sudah Ditonton",
+                                "subtitle": "Sembunyikan video jika sudah ditonton melebihi persentase ini"
+                            },
+                            "setPagesToHideWatchedVideos": "Pilih Halaman untuk Menyembunyikan Video Ditonton"
+                        }
+                    },
+                    "screenDimming": {
+                        "title": "Peredupan Layar Otomatis (Hemat Layar)",
+                        "options": {
+                            "enableScreenDimming": "Aktifkan Peredupan Layar saat Diam",
+                            "dimmingTimeout": {
+                                "title": "Waktu Tunggu Sebelum Meredup",
+                                "subtitle": "Batas waktu tidak aktif (detik) sebelum layar diredupkan"
+                            },
+                            "dimmingOpacity": {
+                                "title": "Tingkat Kegelapan Peredupan",
+                                "subtitle": "Atur seberapa gelap layar saat sedang tidak aktif"
+                            }
+                        }
+                    },
+                    "disableSidebarContents": {
+                        "title": "Sembunyikan Menu di Sidebar",
+                        "subtitle": "Pilih tab sidebar yang ingin disembunyikan"
+                    },
+                    "sortSidebarContents": {
+                        "title": "Atur Urutan Menu Sidebar",
+                        "subtitle": "Urutkan tab sidebar sesuai selera Anda",
+                        "moveUp": {
+                            "title": "Pindah ke Atas",
+                            "subtitle": "Geser item ini lebih ke atas di sidebar"
+                        },
+                        "moveDown": {
+                            "title": "Pindah ke Bawah",
+                            "subtitle": "Geser item ini lebih ke bawah di sidebar"
+                        },
+                        "addToSidebar": "Sematkan Channel ke Sidebar",
+                        "removeFromSidebar": "Hapus Channel dari Sidebar"
+                    },
+                    "launchToOnStartup": {
+                        "title": "Halaman Utama Saat Aplikasi Dibuka",
+                        "subtitle": "Pilih halaman default yang dibuka Melalitube saat startup"
+                    },
+                    "categories": {
+                        "search": "Pencarian",
+                        "home": "Beranda",
+                        "sports": "Olahraga",
+                        "news": "Berita",
+                        "music": "Musik",
+                        "podcasts": "Podcast",
+                        "moviesAndTv": "Film & TV",
+                        "live": "Live",
+                        "gaming": "Game",
+                        "subscriptions": "Langganan",
+                        "library": "Koleksi",
+                        "more": "Lainnya",
+                        "shorts": "Shorts",
+                        "searchResults": "Hasil Pencarian"
+                    },
+                    "sortSubscriptionsByAlphabet": "Urutkan Daftar Langganan A–Z",
+                    "disableChannelsOnSidebar": "Sembunyikan Channel Tersemat di Sidebar",
+                    "clock": {
+                        "title": "Jam Digital di Layar",
+                        "subtitle": "Tampilkan overlay jam langsung di sudut layar",
+                        "options": {
+                            "enableClock": "Aktifkan Jam Layar",
+                            "isClock12HourFormat": "Gunakan Format Jam 12-Jam",
+                            "clockShowSeconds": "Tampilkan Detik pada Jam",
+                            "clockHideWhenVideoPlaying": "Sembunyikan Jam Saat Video Diputar"
+                        }
+                    },
+                    "disableEnlargingThumbnails": "Matikan Efek Zoom Thumbnail Saat Disorot",
+                    "enableShrinkingThumbnails": "Mode Grid Thumbnail Lebih Ringkas"
+                }
+            },
+            "updater": {
+                "title": "Pembaruan Melalitube (GitHub Adhi)",
+                "menuSubtitle": "Periksa rilis terbaru Melalitube dari GitHub Adhi",
+                "versionSubtitle": "Versi saat ini: {{version}} • oleh Adhi",
+                "options": {
+                    "checkForUpdates": "Periksa Pembaruan Melalitube Sekarang",
+                    "checkForUpdatesOnStartup": "Periksa Pembaruan Otomatis saat Dibuka"
+                },
+                "updateAvailable": {
+                    "title": "Pembaruan Melalitube Tersedia",
+                    "subtitle": "Versi baru Melalitube {{latestVersion}} tersedia (saat ini: {{currentVersion}})"
+                },
+                "releaseDate": "Tanggal Rilis: {{date}}",
+                "updateNow": {
+                    "title": "Unduh & Perbarui Sekarang",
+                    "subtitle": "Klik untuk mengunduh APK Melalitube terbaru."
+                },
+                "remindLater": {
+                    "title": "Ingatkan Nanti",
+                    "subtitle": "Periksa pembaruan kembali 24 jam lagi."
+                },
+                "upToDate": {
+                    "title": "Melalitube Sudah Paling Baru",
+                    "subtitle": "Anda menggunakan Melalitube versi terbaru ({{version}}) oleh Adhi."
+                },
+                "checkFailed": {
+                    "title": "Gagal Memeriksa Pembaruan Melalitube",
+                    "subtitle": "Tidak dapat terhubung ke rilis GitHub."
+                },
+                "downloading": {
+                    "title": "Mengunduh Pembaruan Melalitube",
+                    "subtitle": "Sedang mengunduh APK terbaru, harap tunggu..."
+                }
+            }
+        },
+        "ttSettings": {
+            "title": "Pengaturan Melalitube",
+            "madeByText": "Dibuat & Dimodifikasi oleh Adhi ❤️",
+            "summary": "Buka Pengaturan & Fitur Melalitube (oleh Adhi)"
+        },
+        "supportTT": {
+            "title": "Tentang & Kredit Melalitube",
+            "subtitle": "❤️ Dibuat & Dimodifikasi oleh Adhi",
+            "content": {
+                "1": "Melalitube — Edisi Rebrand & Optimasi Ukuran oleh Adhi.",
+                "2": "Kredit Modder & Desainer UI: Adhi (github.com/asepatauadhi)",
+                "3": "Fitur Utama: Melalitube AdBlocker, SponsorSkip, Judul Bersih, Kontrol Pemutar Kustom, & UI Login Modern.",
+                "4": "Repositori & Pembaruan: https://github.com/asepatauadhi/melalitube",
+                "5": "Engine: Runtime Cobalt yang dioptimalkan dengan userscript Melalitube.",
+                "6": "Terima kasih sudah memakai Melalitube by Adhi! — nyen kel melali jani?"
+            }
+        }
+    },
+    "welcomeMsg": {
+        "title": "Selamat Datang di Melalitube",
+        "subtitle": "Mod oleh Adhi • Buka Pengaturan → Pengaturan Melalitube untuk mengatur fitur."
+    },
+    "sponsorblock": {
+        "segments": {
+            "sponsor": "segmen sponsor",
+            "intro": "intro",
+            "outro": "outro",
+            "interaction": "pengingat interaksi",
+            "selfpromo": "promosi diri",
+            "preview": "rekap atau pratinjau",
+            "filler": "lelucon / OOT",
+            "music_offtopic": "bagian non-musik",
+            "poi_highlight": "sorotan"
+        },
+        "toasts": {
+            "skipping": "Melalitube melewati {{segment}}",
+            "notSkipping": "Tidak melewati {{segment}} (sudah dilewati {{count}} kali)",
+            "skip": "Lewati {{segment}}",
+            "skipToHighlight": "Lompat ke sorotan"
+        }
+    },
+    "player": {
+        "playbackSpeed": {
+            "title": "Kecepatan Putar Melalitube",
+            "button": "Kecepatan",
+            "fixStuttering": "Atasi patah-patah (1.0001x)"
+        },
+        "miniPlayer": "Pemutar Mini",
+        "pictureInPicture": "Picture in Picture",
+        "previous": "Sebelumnya",
+        "next": "Berikutnya",
+        "withTizenTube": "dengan Melalitube",
+        "share": {
+            "title": "Bagikan",
+            "button": "Bagikan",
+            "qrCodeScanMessage": "Pindai kode QR di bawah ini untuk membagikan video ini."
+        },
+        "screenOff": "Matikan Layar",
+        "chapters": {
+            "title": "Bab Video",
+            "enterNudge": "Tekan panah atas untuk melihat daftar bab",
+            "navNudge": "Navigasi antar bab",
+            "navNudgeA11y": "Tekan panah kiri atau kanan untuk berpindah bab"
+        },
+        "queue": {
+            "title": "Antrean Video",
+            "clear": "Kosongkan Antrean"
+        },
+        "subtitles": {
+            "otherLanguages": "Bahasa Tambahan Melalitube"
+        }
+    },
+    "videoMenu": {
+        "notInterested": "Tidak tertarik",
+        "dontRecommendChannel": "Jangan rekomendasikan channel",
+        "play": "Putar",
+        "saveToWatchLater": "Simpan ke Tonton Nanti",
+        "removeFromWatchLater": "Hapus dari Tonton Nanti",
+        "saveToPlaylist": "Simpan ke Playlist",
+        "addToQueue": "Tambahkan ke Antrean",
+        "goToChannel": "Buka Channel",
+        "videoOptions": "Opsi Video Melalitube"
+    },
+    "toasts": {
+        "videoAddedToQueue": "Video ditambahkan ke antrean Melalitube.",
+        "videoQueueCleared": "Antrean video Melalitube dikosongkan.",
+        "feedbackSent": "Masukan terkirim.",
+        "sidebarContentsUpdated": {
+            "title": "Sidebar Diperbarui",
+            "subtitle": "Susunan menu sidebar Melalitube telah diperbarui."
+        }
+    }
+}
