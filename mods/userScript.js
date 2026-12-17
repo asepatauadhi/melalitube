@@ -13,6 +13,7 @@ import "./features/sponsorblock.js";
 import "./ui/ui.js";
 import "./ui/speedUI.js";
 import "./ui/theme.js";
+import "./ui/iosMotion.js";
 import "./ui/melaliLoginUI.js";
 import "./ui/settings.js";
 import "./ui/disableWhosWatching.js";

@@ -198,6 +198,7 @@
                             "clockHideWhenVideoPlaying": "Sembunyikan Jam Saat Video Diputar"
                         }
                     },
+                    "iosAnimations": "Animasi UI Gaya iOS Super Smooth (Anti-Lag)",
                     "disableEnlargingThumbnails": "Matikan Efek Zoom Thumbnail Saat Disorot",
                     "enableShrinkingThumbnails": "Mode Grid Thumbnail Lebih Ringkas"
                 }

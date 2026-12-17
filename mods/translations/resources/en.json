@@ -198,6 +198,7 @@
                             "clockHideWhenVideoPlaying": "Auto-Hide Clock During Playback"
                         }
                     },
+                    "iosAnimations": "Melalitube iOS Super-Smooth Animations (Anti-Lag)",
                     "disableEnlargingThumbnails": "Disable Thumbnail Zoom on Focus",
                     "enableShrinkingThumbnails": "Compact Thumbnail Grid Mode"
                 }
