@@ -180,7 +180,6 @@ body.melali-login-active .ytLrSignInPageRendererHost {
 
 body.melali-login-active #container,
 body.melali-login-active ytlr-app {
-  position: relative !important;
   z-index: 2 !important;
 }
 
@@ -378,199 +377,37 @@ body.melali-login-active ytlr-app {
 
 /* ==========================================================================
    Melalitube Apple iOS / tvOS Super-Smooth Anti-Lag Motion System — by Adhi
-   100% GPU-composited (transform + opacity only). Zero layout thrashing.
+   Upgrades YouTube TV's native transitions to Apple UIKit spring curves
+   WITHOUT overriding native `transform` positions, stacking contexts, or
+   existing transition properties (zero broken UI, zero missing animations).
    ========================================================================== */
 
 :root {
   --melali-ios-spring: cubic-bezier(0.32, 0.72, 0, 1);
   --melali-ios-enter: cubic-bezier(0.22, 1, 0.36, 1);
-  --melali-ios-pop: cubic-bezier(0.34, 1.15, 0.64, 1);
-  --melali-ios-exit: cubic-bezier(0.64, 0, 0.78, 0);
+  --melali-ios-pop: cubic-bezier(0.34, 1.12, 0.64, 1);
 }
 
-/* 1. Silky Apple TV Rail & Shelf Scrolling (the #1 smoothness upgrade) */
-body.melali-ios-motion ytlr-horizontal-list-renderer,
-body.melali-ios-motion ytlr-horizontal-list-renderer > *,
-body.melali-ios-motion ytlr-section-list-renderer,
-body.melali-ios-motion ytlr-section-list-renderer > *,
-body.melali-ios-motion ytlr-shelf-renderer,
-body.melali-ios-motion ytlr-grid-renderer,
-body.melali-ios-motion ytlr-grid-renderer > *,
-body.melali-ios-motion yt-virtual-list,
-body.melali-ios-motion yt-virtual-list > * {
+/* Upgrade easing curve across YouTube TV's own animated elements so EVERY
+   native transition (shelf scroll, vertical scroll, focus zoom, sidebar slide,
+   overlay sheet, player OSD fade, progress bar) stays intact & glides like iOS */
+body.melali-ios-motion *,
+body.melali-ios-motion *::before,
+body.melali-ios-motion *::after {
   transition-timing-function: var(--melali-ios-spring) !important;
 }
 
-body.melali-ios-motion ytlr-shelf-renderer {
-  contain: layout style;
+/* Keep <video> untouched */
+body.melali-ios-motion video {
+  transition: none !important;
+  animation: none !important;
 }
 
-/* 2. Video Cards, Tiles & Shorts — Tactile iOS/tvOS Focus Motion */
-body.melali-ios-motion ytlr-tile-renderer,
-body.melali-ios-motion ytlr-tile-header-renderer,
-body.melali-ios-motion ytlr-compact-video-renderer,
-body.melali-ios-motion ytlr-grid-video-renderer,
-body.melali-ios-motion ytlr-reel-item-renderer,
-body.melali-ios-motion ytlr-channel-tile-renderer,
-body.melali-ios-motion ytlr-video-card-renderer,
-body.melali-ios-motion ytlr-entity-renderer {
-  transition:
-    transform 280ms var(--melali-ios-spring),
-    opacity 240ms var(--melali-ios-enter) !important;
-  backface-visibility: hidden;
-}
-
-body.melali-ios-motion ytlr-tile-renderer.zylon-focus,
-body.melali-ios-motion ytlr-tile-renderer:focus,
-body.melali-ios-motion ytlr-compact-video-renderer.zylon-focus,
-body.melali-ios-motion ytlr-grid-video-renderer.zylon-focus,
-body.melali-ios-motion ytlr-reel-item-renderer.zylon-focus,
-body.melali-ios-motion ytlr-channel-tile-renderer.zylon-focus {
-  will-change: transform;
-}
-
-/* Smooth thumbnail fade-in on load */
-body.melali-ios-motion yt-img-shadow img,
-body.melali-ios-motion ytlr-thumbnail-details img {
-  transition: opacity 280ms var(--melali-ios-enter) !important;
-}
-
-/* 3. Left Sidebar / Guide Drawer — Silky iOS Slide & Pill Micro-Nudge */
-body.melali-ios-motion ytlr-guide-response,
-body.melali-ios-motion ytlr-guide-response > *,
-body.melali-ios-motion ytlr-pivot-bar-renderer,
-body.melali-ios-motion ytlr-tv-secondary-nav-renderer {
-  transition:
-    transform 320ms var(--melali-ios-spring),
-    opacity 260ms var(--melali-ios-enter) !important;
-  backface-visibility: hidden;
-}
-
-body.melali-ios-motion ytlr-guide-entry-renderer,
-body.melali-ios-motion ytlr-guide-entry-renderer yt-focus-container {
-  transition:
-    transform 240ms var(--melali-ios-spring),
-    opacity 220ms var(--melali-ios-enter),
-    background-color 220ms var(--melali-ios-enter) !important;
-}
-
-body.melali-ios-motion ytlr-guide-entry-renderer.zylon-focus,
-body.melali-ios-motion ytlr-guide-entry-renderer .zylon-focus {
-  transform: translate3d(5px, 0, 0) scale(1.02);
-  will-change: transform;
-}
-
-/* 4. iOS Sheet & Modal Panels (Melalitube Settings, Menus, Popups) */
-body.melali-ios-motion ytlr-overlay-panel-renderer,
-body.melali-ios-motion ytlr-overlay-panel-item-list-renderer,
-body.melali-ios-motion ytlr-dialog-renderer,
-body.melali-ios-motion ytlr-menu-popup-renderer {
-  animation: melaliIosSheetIn 320ms var(--melali-ios-spring) both;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-}
-
-body.melali-ios-motion ytlr-compact-link-renderer,
-body.melali-ios-motion ytlr-setting-action-renderer,
-body.melali-ios-motion ytlr-toggle-button-renderer,
-body.melali-ios-motion ytlr-button-renderer {
-  transition:
-    transform 240ms var(--melali-ios-pop),
-    opacity 220ms var(--melali-ios-enter),
-    background-color 220ms var(--melali-ios-enter) !important;
-  backface-visibility: hidden;
-}
-
-body.melali-ios-motion ytlr-compact-link-renderer.zylon-focus,
-body.melali-ios-motion ytlr-setting-action-renderer.zylon-focus {
-  transform: translate3d(4px, 0, 0) scale(1.015);
-  will-change: transform;
-}
-
-/* 5. Video Player Controls, Transport Buttons & Scrubber (Never touches <video>!) */
-body.melali-ios-motion ytlr-watch-default,
-body.melali-ios-motion ytlr-transport-controls-renderer,
-body.melali-ios-motion ytlr-player-overlay-renderer,
-body.melali-ios-motion .ytLrWatchDefaultShadow,
-body.melali-ios-motion .ytLrWatchDefault2025Shadow {
-  transition:
-    opacity 280ms var(--melali-ios-enter),
-    transform 300ms var(--melali-ios-spring) !important;
-}
-
-body.melali-ios-motion ytlr-watch-default ytlr-button-renderer.zylon-focus,
-body.melali-ios-motion ytlr-transport-controls-renderer ytlr-button-renderer.zylon-focus {
-  transform: scale(1.08);
-  will-change: transform;
-}
-
-body.melali-ios-motion .ytLrProgressBarPlayhead {
-  transition: transform 160ms var(--melali-ios-enter) !important;
-}
-
-/* 6. Page & Surface Transitions (Browse, Search, Settings) */
-body.melali-ios-motion ytlr-tv-surface-content-renderer,
-body.melali-ios-motion ytlr-search-page,
-body.melali-ios-motion ytlr-settings-page {
-  animation: melaliIosPageIn 340ms var(--melali-ios-enter) both;
-  backface-visibility: hidden;
-}
-
-/* 7. Search Bar & Keyboard Keys */
-body.melali-ios-motion ytlr-search-bar,
-body.melali-ios-motion ytlr-search-text-box,
-body.melali-ios-motion ytlr-virtual-keyboard-key-renderer {
-  transition:
-    transform 200ms var(--melali-ios-spring),
-    opacity 200ms var(--melali-ios-enter),
-    background-color 200ms var(--melali-ios-enter) !important;
-}
-
-/* 8. iOS Toast / Notification Pop-In */
-body.melali-ios-motion ytlr-notification-action-renderer,
-body.melali-ios-motion ytlr-toast-renderer {
-  animation: melaliIosToastIn 340ms var(--melali-ios-pop) both;
-  backface-visibility: hidden;
-}
-
-/* iOS Keyframes (strictly transform + opacity, zero repaints) */
-@keyframes melaliIosSheetIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(28px, 0, 0) scale(0.985);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-@keyframes melaliIosPageIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.992);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
+/* Subtle smooth fade-in for Melalitube's own UI & notification toasts */
 @keyframes melaliIosModalPop {
   0% {
     opacity: 0;
-    transform: translate3d(0, 18px, 0) scale(0.96);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-@keyframes melaliIosToastIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 16px, 0) scale(0.95);
+    transform: translate3d(0, 14px, 0) scale(0.97);
   }
   100% {
     opacity: 1;
@@ -581,22 +418,23 @@ body.melali-ios-motion ytlr-toast-renderer {
 @keyframes melaliIosTitleIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, 18px, 0) scale(0.97);
+    transform: translate3d(0, 12px, 0);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes melaliIosPillIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, 10px, 0) scale(0.96);
+    transform: translate3d(0, 8px, 0);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
+
 

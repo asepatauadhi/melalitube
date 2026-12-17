@@ -25,13 +25,26 @@ function getLatestRelease() {
         });
 }
 
+function isNewerVersion(latest, current) {
+    const a = String(latest || '').replace(/^[^0-9]*/, '').split('.').map(n => parseInt(n, 10) || 0);
+    const b = String(current || '').replace(/^[^0-9]*/, '').split('.').map(n => parseInt(n, 10) || 0);
+    const len = Math.max(a.length, b.length);
+    for (let i = 0; i < len; i++) {
+        const av = a[i] || 0;
+        const bv = b[i] || 0;
+        if (av > bv) return true;
+        if (av < bv) return false;
+    }
+    return false;
+}
+
 function checkForUpdates(showNoUpdateToast) {
     const currentAppVersion = window.h5vcc.tizentube.GetVersion();
     const currentEpoch = Math.floor(Date.now() / 1000);
 
     getLatestRelease()
         .then(release => {
-            const latestVersion = release.tag_name.replace('v', '');
+            const latestVersion = release.tag_name.replace(/^apk-v|^v/, '');
             const releaseDate = new Date(release.published_at).getTime() / 1000;
 
             let architecture;
@@ -55,7 +68,7 @@ function checkForUpdates(showNoUpdateToast) {
             }
             if (!downloadUrl) return;
 
-            if (latestVersion !== currentAppVersion) {
+            if (isNewerVersion(latestVersion, currentAppVersion)) {
                 console.info(`New version available: ${latestVersion} (current: ${currentAppVersion})`);
                 const msg = `${t('settings.options.updater.releaseDate', { date: new Date(releaseDate * 1000).toLocaleString() })}\n${release.body}`.replace(/#/g, '').replace(/\*/g, '').trim();
 
