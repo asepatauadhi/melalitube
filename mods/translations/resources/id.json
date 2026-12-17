@@ -15,6 +15,24 @@
                 "website": "Situs Web",
                 "githubSponsors": "GitHub"
             },
+            "melaliPremium": {
+                "title": "Melalitube Premium (Fitur YT Premium Gratis)",
+                "subtitle": "Bebas Iklan, Bitrate Maksimal, Mode Audio, Jump Ahead, PiP & Antrean",
+                "options": {
+                    "adFree": "Streaming Bebas Iklan Total (Ad-Free Premium)",
+                    "maxQuality": "Kualitas & Bitrate Maksimal Otomatis (1080p+ / 4K)",
+                    "nonStopPlay": "Putar Tanpa Henti (Matikan Jeda 'Masih Menonton?')",
+                    "jumpAhead": "Jump Ahead / Lompat ke Bagian Terbaik (Sorotan)",
+                    "pipMode": "Mode Picture-in-Picture (PiP) Langsung",
+                    "playNextQueue": "Antrean Putar Berikutnya (Tekan Lama Video)",
+                    "advancedSpeed": "Kontrol Kecepatan Lanjutan (Hingga 4x)",
+                    "hideUpsells": "Sembunyikan Popup & Promo YouTube Premium",
+                    "screenOffAudio": {
+                        "title": "Matikan Layar Sekarang (Mode Audio Latar Belakang)",
+                        "subtitle": "Tetap putar musik/podcast di latar belakang dengan layar mati"
+                    }
+                }
+            },
             "adBlock": "Melalitube AdBlocker (Blokir Semua Iklan)",
             "sponsorblock": {
                 "title": "Melalitube SponsorSkip (Lewati Sponsor)",

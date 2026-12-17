@@ -68,6 +68,78 @@ export default function modernUI(update, parameters) {
             })
         },
         {
+            name: t('settings.options.melaliPremium.title'),
+            subtitle: t('settings.options.melaliPremium.subtitle'),
+            icon: 'SPARK',
+            value: null,
+            menuId: 'melali-premium-suite',
+            menuHeader: {
+                title: t('settings.options.melaliPremium.title'),
+                subtitle: 'Why would u need yt premium, when u have melalitube'
+            },
+            options: [
+                {
+                    name: t('settings.options.melaliPremium.options.adFree'),
+                    icon: 'DOLLAR_SIGN',
+                    value: 'enableAdBlock'
+                },
+                {
+                    name: t('settings.options.melaliPremium.options.maxQuality'),
+                    icon: 'VIDEO_QUALITY',
+                    value: 'enablePremiumMaxQuality'
+                },
+                {
+                    name: t('settings.options.melaliPremium.options.nonStopPlay'),
+                    icon: 'PLAY_CIRCLE',
+                    value: 'enableNonStopPlayback'
+                },
+                {
+                    name: t('settings.options.melaliPremium.options.jumpAhead'),
+                    icon: 'LOCATION_POINT',
+                    value: 'enableSponsorBlockHighlight'
+                },
+                {
+                    name: t('settings.options.melaliPremium.options.pipMode'),
+                    icon: 'CLEAR_COOKIES',
+                    value: 'enableSwapMPWithPIP'
+                },
+                {
+                    name: t('settings.options.melaliPremium.options.playNextQueue'),
+                    icon: 'SETTINGS',
+                    value: 'enableLongPress'
+                },
+                {
+                    name: t('settings.options.melaliPremium.options.advancedSpeed'),
+                    icon: 'SPEEDOMETER',
+                    value: 'enableSpeedControlsButton'
+                },
+                {
+                    name: t('settings.options.melaliPremium.options.hideUpsells'),
+                    icon: 'VISIBILITY_OFF',
+                    value: 'enableHidePremiumUpsells'
+                },
+                buttonItem(
+                    {
+                        title: t('settings.options.melaliPremium.options.screenOffAudio.title'),
+                        subtitle: t('settings.options.melaliPremium.options.screenOffAudio.subtitle')
+                    },
+                    { icon: 'EYE_OFF' },
+                    [
+                        {
+                            signalAction: {
+                                signal: 'POPUP_BACK'
+                            }
+                        },
+                        {
+                            customAction: {
+                                action: 'SCREEN_OFF'
+                            }
+                        }
+                    ]
+                )
+            ]
+        },
+        {
             name: t('settings.options.adBlock'),
             icon: 'DOLLAR_SIGN',
             value: 'enableAdBlock'

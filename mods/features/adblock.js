@@ -99,10 +99,30 @@ JSON.parse = function () {
       r.endscreen = null;
     }
 
-    if (r.messages && Array.isArray(r.messages) && !configRead('enableYouThereRenderer')) {
+    if (r.messages && Array.isArray(r.messages) && (!configRead('enableYouThereRenderer') || configRead('enableNonStopPlayback'))) {
       r.messages = r.messages.filter(
         (msg) => !msg?.youThereRenderer
       );
+    }
+
+    // Hide annoying YouTube Premium upsell banners & popups (Melalitube Premium feature)
+    if (configRead('enableHidePremiumUpsells')) {
+      if (r.overlay?.upsellDialogRenderer || r.overlay?.mealbarPromoRenderer || r.overlay?.interstitialPromoRenderer) {
+        r.overlay = null;
+      }
+      if (Array.isArray(r.onResponseReceivedActions)) {
+        r.onResponseReceivedActions = r.onResponseReceivedActions.filter(
+          (a) => !a?.openPopupAction?.popup?.upsellDialogRenderer &&
+                 !a?.openPopupAction?.popup?.mealbarPromoRenderer &&
+                 !a?.openPopupAction?.popup?.interstitialPromoRenderer
+        );
+      }
+      if (Array.isArray(r.actions)) {
+        r.actions = r.actions.filter(
+          (a) => !a?.openPopupAction?.popup?.upsellDialogRenderer &&
+                 !a?.openPopupAction?.popup?.mealbarPromoRenderer
+        );
+      }
     }
 
     // Remove shorts ads

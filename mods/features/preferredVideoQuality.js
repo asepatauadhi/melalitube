@@ -47,7 +47,7 @@ class PreferredQualityHandler {
 
     #setupConfigListener() {
         configChangeEmitter.addEventListener(EVENTS.CONFIG_CHANGE, (ev) => {
-            if (ev.detail?.key === CONFIG_KEYS.QUALITY) {
+            if (ev.detail?.key === CONFIG_KEYS.QUALITY || ev.detail?.key === 'enablePremiumMaxQuality') {
                 this.#applyQuality();
             }
         });
@@ -72,10 +72,14 @@ class PreferredQualityHandler {
 
     #applyQuality() {
         const preferredQuality = configRead(CONFIG_KEYS.QUALITY);
-        if (!preferredQuality || preferredQuality === 'auto' || !this.#player) return;
+        const premiumMax = configRead('enablePremiumMaxQuality');
+        if ((!preferredQuality || preferredQuality === 'auto') && !premiumMax) return;
+        if (!this.#player) return;
 
         try {
-            const quality = this.#determineQuality(preferredQuality);
+            const quality = premiumMax && (!preferredQuality || preferredQuality === 'auto')
+                ? this.#determineHighestQuality()
+                : this.#determineQuality(preferredQuality);
 
             if (quality) {
               this.#player.setPlaybackQualityRange(quality, quality)
@@ -83,6 +87,16 @@ class PreferredQualityHandler {
         } catch (e) {
             console.warn('[PreferredQuality] Failed to apply quality:', e);
         }
+    }
+
+    #determineHighestQuality() {
+        const availableQualities = this.#player.getAvailableQualityData();
+        if (!availableQualities?.length) return 'highres';
+        // Prefer highest available resolution/bitrate (e.g. 2160p / 1440p / 1080p Premium)
+        const sorted = availableQualities
+            .filter(q => q && q.quality && q.quality !== 'auto')
+            .sort((a, b) => (parseInt(b.qualityLabel, 10) || 0) - (parseInt(a.qualityLabel, 10) || 0));
+        return sorted[0]?.quality || 'highres';
     }
 
     #determineQuality(preference) {

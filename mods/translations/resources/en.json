@@ -15,6 +15,24 @@
                 "website": "Website",
                 "githubSponsors": "GitHub"
             },
+            "melaliPremium": {
+                "title": "Melalitube Premium (Free YT Premium Suite)",
+                "subtitle": "Ad-Free, Max Bitrate, Background Audio, Jump Ahead, PiP & Queue",
+                "options": {
+                    "adFree": "Ad-Free Streaming (Block All Video & UI Ads)",
+                    "maxQuality": "Max Resolution & High Bitrate Mode (1080p+ / 4K)",
+                    "nonStopPlay": "Non-Stop Background Playback (Disable 'Still Watching?' Pause)",
+                    "jumpAhead": "Jump Ahead to Best Part (Highlight Skip)",
+                    "pipMode": "Picture-in-Picture (PiP) Direct Button",
+                    "playNextQueue": "Play Next Video Queue (Long-Press Any Video)",
+                    "advancedSpeed": "Advanced Playback Speed Controls (Up to 4x)",
+                    "hideUpsells": "Block YouTube Premium Popups & Banners",
+                    "screenOffAudio": {
+                        "title": "Turn Off Screen Now (Background Audio Mode)",
+                        "subtitle": "Keep playing music/podcast audio with the screen turned off"
+                    }
+                }
+            },
             "adBlock": "Melalitube AdBlocker (Block All Ads)",
             "sponsorblock": {
                 "title": "Melalitube SponsorSkip (Skip Sponsors)",
