@@ -33,6 +33,22 @@
                     }
                 }
             },
+            "accountPassword": {
+                "title": "Kunci Password Akun (Cyber Neon Lock)",
+                "subtitle": "Kunci akses akun dengan UI Cyber Neon, SFX & Animasi Morph",
+                "options": {
+                    "enable": "Aktifkan Kunci Password Saat Akses Akun",
+                    "setPassword": {
+                        "title": "Atur / Ubah Password Akun",
+                        "subtitle": "Buka keypad Cyber Neon untuk atur password 4–8 digit"
+                    },
+                    "testLock": {
+                        "title": "Uji Layar Cyber Neon & Animasi Morph",
+                        "subtitle": "Coba tampilan Cyber Neon, SFX & efek morph buka kunci"
+                    },
+                    "sfx": "Aktifkan Efek Suara Cyber Neon (Internet SFX)"
+                }
+            },
             "adBlock": "Melalitube AdBlocker (Blokir Semua Iklan)",
             "sponsorblock": {
                 "title": "Melalitube SponsorSkip (Lewati Sponsor)",

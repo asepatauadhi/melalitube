@@ -376,31 +376,15 @@ body.melali-login-active ytlr-app {
 }
 
 /* ==========================================================================
-   Melalitube Apple iOS / tvOS Super-Smooth Anti-Lag Motion System — by Adhi
-   Upgrades YouTube TV's native transitions to Apple UIKit spring curves
-   WITHOUT overriding native `transform` positions, stacking contexts, or
-   existing transition properties (zero broken UI, zero missing animations).
+   Melalitube Apple iOS / tvOS Smooth Scroll Curve (Zero Native Animation Loss)
+   Only upgrades YouTube TV scroll rail timing with literal cubic-bezier
+   (no wildcard `*` override, no CSS var() issues on Cobalt).
    ========================================================================== */
 
-:root {
-  --melali-ios-spring: cubic-bezier(0.32, 0.72, 0, 1);
-  --melali-ios-enter: cubic-bezier(0.22, 1, 0.36, 1);
-  --melali-ios-pop: cubic-bezier(0.34, 1.12, 0.64, 1);
-}
-
-/* Upgrade easing curve across YouTube TV's own animated elements so EVERY
-   native transition (shelf scroll, vertical scroll, focus zoom, sidebar slide,
-   overlay sheet, player OSD fade, progress bar) stays intact & glides like iOS */
-body.melali-ios-motion *,
-body.melali-ios-motion *::before,
-body.melali-ios-motion *::after {
-  transition-timing-function: var(--melali-ios-spring) !important;
-}
-
-/* Keep <video> untouched */
-body.melali-ios-motion video {
-  transition: none !important;
-  animation: none !important;
+body.melali-ios-motion ytlr-horizontal-list-renderer,
+body.melali-ios-motion ytlr-section-list-renderer,
+body.melali-ios-motion yt-virtual-list {
+  transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* Subtle smooth fade-in for Melalitube's own UI & notification toasts */
@@ -436,5 +420,518 @@ body.melali-ios-motion video {
     transform: translate3d(0, 0, 0);
   }
 }
+
+/* ==========================================================================
+   MELALITUBE CYBER NEON PASSWORD LOCK + 3-STAGE PORTAL MORPH — BY ADHI
+   ========================================================================== */
+
+#melali-cyber-lock {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: "YouTube Sans", "Roboto", "Segoe UI", system-ui, sans-serif;
+  color: #e8fcff;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(0, 245, 255, 0.22) 0%, rgba(0, 245, 255, 0) 46%),
+    radial-gradient(circle at 82% 80%, rgba(255, 0, 110, 0.24) 0%, rgba(255, 0, 110, 0) 48%),
+    radial-gradient(circle at 50% 50%, rgba(123, 44, 191, 0.16) 0%, rgba(123, 44, 191, 0) 58%),
+    linear-gradient(145deg, #02040a 0%, #070b1a 50%, #100414 100%);
+  animation: cyberLockFadeIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#melali-cyber-lock.morph-stage-3 {
+  opacity: 0;
+  transform: scale(1.16);
+  pointer-events: none;
+}
+
+@keyframes cyberLockFadeIn {
+  0% { opacity: 0; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.cyber-grid-floor {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: -22%;
+  height: 70%;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.22) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(255, 0, 110, 0.18) 1.5px, transparent 1.5px);
+  background-size: 62px 62px;
+  transform: perspective(520px) rotateX(68deg);
+  transform-origin: center bottom;
+  opacity: 0.55;
+  animation: cyberGridMove 3.2s linear infinite;
+}
+
+@keyframes cyberGridMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 62px; }
+}
+
+.cyber-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 245, 255, 0.025) 0px,
+    rgba(0, 245, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+.cyber-adhi-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cyber-adhi-mark {
+  position: absolute;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(0, 245, 255, 0.16);
+  text-shadow: 0 0 18px rgba(0, 245, 255, 0.14);
+}
+
+.cyber-hud-top {
+  position: absolute;
+  top: 2rem;
+  left: 3rem;
+  right: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cyber-hud-tag {
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(0, 245, 255, 0.85);
+  text-shadow: 0 0 14px rgba(0, 245, 255, 0.5);
+}
+
+.cyber-hud-state {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 0, 110, 0.75);
+  background: rgba(255, 0, 110, 0.15);
+  color: #ff4d94;
+  box-shadow: 0 0 18px rgba(255, 0, 110, 0.35);
+  transition: all 260ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.cyber-hud-state.denied {
+  border-color: #ff003c;
+  background: rgba(255, 0, 60, 0.3);
+  color: #ffffff;
+  box-shadow: 0 0 24px rgba(255, 0, 60, 0.75);
+}
+
+.cyber-hud-state.granted {
+  border-color: #00ff9d;
+  background: rgba(0, 255, 157, 0.22);
+  color: #7dffcc;
+  box-shadow: 0 0 24px rgba(0, 255, 157, 0.65);
+}
+
+/* Central Holographic Vault Card */
+#melali-cyber-card {
+  position: relative;
+  z-index: 4;
+  width: 440px;
+  max-width: 90vw;
+  padding: 2rem 2.1rem 1.7rem;
+  border-radius: 24px;
+  background: linear-gradient(155deg, rgba(6, 12, 28, 0.92) 0%, rgba(15, 7, 26, 0.92) 100%);
+  border: 2px solid rgba(0, 245, 255, 0.55);
+  box-shadow:
+    0 0 36px rgba(0, 245, 255, 0.22),
+    0 0 70px rgba(255, 0, 110, 0.16),
+    inset 0 0 28px rgba(0, 245, 255, 0.08);
+  text-align: center;
+  animation: cyberCardEnter 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    transform 420ms cubic-bezier(0.32, 0.72, 0, 1),
+    border-radius 360ms cubic-bezier(0.32, 0.72, 0, 1),
+    width 360ms cubic-bezier(0.32, 0.72, 0, 1),
+    height 360ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 300ms ease;
+}
+
+@keyframes cyberCardEnter {
+  0% { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.9); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+#melali-cyber-card.cyber-error {
+  border-color: #ff003c;
+  box-shadow:
+    0 0 44px rgba(255, 0, 60, 0.65),
+    inset 0 0 28px rgba(255, 0, 60, 0.24);
+}
+
+#melali-cyber-card.cyber-shake {
+  animation: cyberCardShake 440ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes cyberCardShake {
+  15%, 85% { transform: translate3d(-10px, 0, 0); }
+  30%, 70% { transform: translate3d(12px, 0, 0); }
+  45%, 55% { transform: translate3d(-8px, 0, 0); }
+}
+
+/* Corner HUD Brackets */
+.cyber-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  border-color: #ff006e;
+  border-style: solid;
+  border-width: 0;
+  transition: opacity 220ms ease;
+}
+.cyber-corner-tl { top: -3px; left: -3px; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 12px; }
+.cyber-corner-tr { top: -3px; right: -3px; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 12px; }
+.cyber-corner-bl { bottom: -3px; left: -3px; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 12px; }
+.cyber-corner-br { bottom: -3px; right: -3px; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 12px; }
+
+.cyber-card-inner {
+  transition: opacity 220ms ease, transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Rotating Holographic SVG Lock */
+.cyber-icon-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.65rem;
+}
+
+.cyber-ring-outer {
+  transform-origin: 50px 50px;
+  animation: cyberSpinCW 8s linear infinite;
+}
+
+.cyber-ring-inner {
+  transform-origin: 50px 50px;
+  animation: cyberSpinCCW 5.5s linear infinite;
+}
+
+@keyframes cyberSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cyberSpinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.cyber-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-shadow: 0 0 18px rgba(0, 245, 255, 0.55), 0 0 32px rgba(255, 0, 110, 0.3);
+}
+
+.cyber-status {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(168, 240, 255, 0.8);
+  margin-bottom: 1.15rem;
+  min-height: 1.3em;
+}
+
+.cyber-status.error {
+  color: #ff4d79;
+  font-weight: 800;
+  text-shadow: 0 0 14px rgba(255, 0, 60, 0.65);
+}
+
+.cyber-status.granted {
+  color: #00ff9d;
+  font-weight: 800;
+  text-shadow: 0 0 18px rgba(0, 255, 157, 0.75);
+}
+
+/* Glowing PIN Nodes */
+.cyber-pin-slots {
+  display: flex;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 1.35rem;
+}
+
+.cyber-pin-slot {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 2px solid rgba(0, 245, 255, 0.35);
+  background: rgba(0, 245, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 220ms cubic-bezier(0.34, 1.25, 0.64, 1), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.cyber-pin-slot.current {
+  border-color: rgba(255, 0, 110, 0.85);
+  box-shadow: 0 0 14px rgba(255, 0, 110, 0.4);
+}
+
+.cyber-pin-slot.filled {
+  border-color: #00f5ff;
+  background: rgba(0, 245, 255, 0.16);
+  box-shadow: 0 0 18px rgba(0, 245, 255, 0.65);
+  transform: scale(1.1);
+}
+
+.cyber-pin-core {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: transparent;
+  transform: scale(0.2);
+  transition: transform 200ms cubic-bezier(0.34, 1.35, 0.64, 1), background-color 180ms ease;
+}
+
+.cyber-pin-slot.filled .cyber-pin-core {
+  background: #00f5ff;
+  box-shadow: 0 0 12px #00f5ff;
+  transform: scale(1);
+}
+
+/* Cyber Neon 3x4 Keypad */
+.cyber-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.72rem;
+  margin-bottom: 1.05rem;
+}
+
+.cyber-key {
+  height: 54px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(0, 245, 255, 0.32);
+  background: rgba(8, 18, 38, 0.82);
+  color: #e8fcff;
+  font-family: "YouTube Sans", "Roboto", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform 190ms cubic-bezier(0.32, 0.72, 0, 1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.cyber-key.focused {
+  border-color: #00f5ff;
+  background: linear-gradient(135deg, rgba(0, 245, 255, 0.28), rgba(255, 0, 110, 0.24));
+  color: #ffffff;
+  transform: scale(1.08);
+  box-shadow:
+    0 0 22px rgba(0, 245, 255, 0.65),
+    0 0 34px rgba(255, 0, 110, 0.35);
+}
+
+.cyber-key.pressed {
+  transform: scale(0.92);
+}
+
+.cyber-key-del {
+  border-color: rgba(255, 0, 110, 0.45);
+  color: #ff66a3;
+}
+
+.cyber-key-del.focused {
+  border-color: #ff006e;
+  background: rgba(255, 0, 110, 0.32);
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(255, 0, 110, 0.75);
+}
+
+.cyber-key-ok {
+  border-color: rgba(0, 255, 157, 0.48);
+  color: #00ff9d;
+}
+
+.cyber-key-ok.focused {
+  border-color: #00ff9d;
+  background: rgba(0, 255, 157, 0.28);
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(0, 255, 157, 0.75);
+}
+
+.cyber-footer-hint {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.46);
+}
+
+/* ==========================================================================
+   3-STAGE EPIC MORPH SEQUENCE ON CORRECT PASSWORD!
+   ========================================================================== */
+
+/* Stage 1: Card morphs smoothly into a glowing neon energy portal orb */
+#melali-cyber-lock.morph-stage-1 #melali-cyber-card.morph-orb {
+  border-radius: 50%;
+  border-color: #00ff9d;
+  background: radial-gradient(circle, rgba(0, 255, 157, 0.45) 0%, rgba(0, 245, 255, 0.25) 55%, rgba(255, 0, 110, 0.15) 100%);
+  box-shadow:
+    0 0 60px rgba(0, 255, 157, 0.85),
+    0 0 120px rgba(0, 245, 255, 0.65);
+  transform: scale(0.28) rotate(180deg);
+}
+
+#melali-cyber-lock.morph-stage-1 .cyber-card-inner,
+#melali-cyber-lock.morph-stage-1 .cyber-corner {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+#melali-cyber-lock.morph-stage-2 #melali-cyber-card.morph-orb {
+  opacity: 0;
+  transform: scale(1.9) rotate(360deg);
+}
+
+/* Stage 2: Concentric Neon Shockwaves + 16 Radial Light Shards + Melalitube M Core */
+.cyber-morph-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.cyber-shockwave {
+  position: absolute;
+  left: -70px;
+  top: -70px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 4px solid #00f5ff;
+  opacity: 0;
+  transform: scale(0.2);
+}
+
+.cyber-shockwave-2 {
+  border-color: #00ff9d;
+  border-width: 3px;
+}
+
+.cyber-shockwave-3 {
+  border-color: #ff006e;
+  border-width: 5px;
+}
+
+.cyber-morph-core.ignite .cyber-shockwave-1 {
+  animation: cyberShockwaveOut 780ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cyber-morph-core.ignite .cyber-shockwave-2 {
+  animation: cyberShockwaveOut 820ms cubic-bezier(0.16, 1, 0.3, 1) 90ms forwards;
+}
+
+.cyber-morph-core.ignite .cyber-shockwave-3 {
+  animation: cyberShockwaveOut 860ms cubic-bezier(0.16, 1, 0.3, 1) 180ms forwards;
+}
+
+@keyframes cyberShockwaveOut {
+  0% { opacity: 0.95; transform: scale(0.25); }
+  55% { opacity: 0.7; }
+  100% { opacity: 0; transform: scale(9.5); }
+}
+
+.cyber-shards {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.cyber-shard {
+  position: absolute;
+  left: -3px;
+  top: -28px;
+  width: 6px;
+  height: 56px;
+  border-radius: 999px;
+  background: linear-gradient(to top, rgba(0, 245, 255, 0), #00f5ff 55%, #ffffff 100%);
+  opacity: 0;
+  transform: rotate(var(--ang, 0deg)) translateY(0px) scaleY(0.3);
+}
+
+.cyber-morph-core.ignite .cyber-shard {
+  animation: cyberShardBurst 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cyberShardBurst {
+  0% { opacity: 0; transform: rotate(var(--ang, 0deg)) translateY(-20px) scaleY(0.4); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--ang, 0deg)) translateY(-420px) scaleY(1.9); }
+}
+
+.cyber-morph-orb-emblem {
+  position: absolute;
+  left: -68px;
+  top: -68px;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(255, 0, 60, 0.32) 0%, rgba(0, 245, 255, 0.22) 62%, transparent 100%);
+  border: 2px solid rgba(0, 255, 157, 0.85);
+  box-shadow: 0 0 55px rgba(0, 245, 255, 0.85), 0 0 85px rgba(255, 0, 80, 0.6);
+  opacity: 0;
+  transform: scale(0.15) rotate(-35deg);
+}
+
+.cyber-morph-core.ignite .cyber-morph-orb-emblem {
+  animation: cyberEmblemMorph 880ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cyberEmblemMorph {
+  0% { opacity: 0; transform: scale(0.15) rotate(-35deg); }
+  35% { opacity: 1; transform: scale(1.18) rotate(0deg); }
+  68% { opacity: 1; transform: scale(1.0) rotate(0deg); }
+  100% { opacity: 0; transform: scale(2.8) rotate(18deg); }
+}
+
 
 

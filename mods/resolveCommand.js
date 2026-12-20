@@ -1,6 +1,7 @@
 import { configWrite, configRead } from './config.js';
 import { enablePip } from './features/pictureInPicture.js';
 import modernUI, { optionShow } from './ui/settings.js';
+import { showCyberPasswordModal } from './ui/cyberPasswordLock.js';
 import { speedSettings } from './ui/speedUI.js';
 import { showToast, buttonItem, showModal, QrCodeRenderer, overlayPanelItemListRenderer, overlayMessageRenderer } from './ui/ytUI.js';
 import checkForUpdates from './features/updater.js';
@@ -236,15 +237,21 @@ function customAction(action, parameters) {
             window.h5vcc.tizentube.EnterPIP();
             break;
         case 'SHOW_TOAST':
-            showToast('TizenTube', parameters);
+            showToast('Melalitube', parameters);
             break;
         case 'ADD_TO_QUEUE':
             window.queuedVideos.videos.push(parameters);
-            showToast('TizenTube', t('toasts.videoAddedToQueue'));
+            showToast('Melalitube', t('toasts.videoAddedToQueue'));
             break;
         case 'CLEAR_QUEUE':
             window.queuedVideos.videos = [];
-            showToast('TizenTube', t('toasts.videoQueueCleared'));
+            showToast('Melalitube', t('toasts.videoQueueCleared'));
+            break;
+        case 'MELALI_SET_PASSWORD':
+            showCyberPasswordModal('set');
+            break;
+        case 'MELALI_TEST_PASSWORD':
+            showCyberPasswordModal('preview');
             break;
         case 'CHECK_FOR_UPDATES':
             checkForUpdates(true);

@@ -140,6 +140,67 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
+            name: t('settings.options.accountPassword.title'),
+            subtitle: t('settings.options.accountPassword.subtitle'),
+            icon: 'PRIVACY_UNLISTED',
+            value: null,
+            menuId: 'melali-cyber-password-settings',
+            menuHeader: {
+                title: t('settings.options.accountPassword.title'),
+                subtitle: t('settings.options.accountPassword.subtitle')
+            },
+            options: [
+                {
+                    name: t('settings.options.accountPassword.options.enable'),
+                    icon: 'PRIVACY_UNLISTED',
+                    value: 'enableAccountPassword'
+                },
+                buttonItem(
+                    {
+                        title: t('settings.options.accountPassword.options.setPassword.title'),
+                        subtitle: t('settings.options.accountPassword.options.setPassword.subtitle')
+                    },
+                    { icon: 'SETTINGS' },
+                    [
+                        {
+                            signalAction: {
+                                signal: 'POPUP_BACK'
+                            }
+                        },
+                        {
+                            customAction: {
+                                action: 'MELALI_SET_PASSWORD'
+                            }
+                        }
+                    ]
+                ),
+                buttonItem(
+                    {
+                        title: t('settings.options.accountPassword.options.testLock.title'),
+                        subtitle: t('settings.options.accountPassword.options.testLock.subtitle')
+                    },
+                    { icon: 'SPARK' },
+                    [
+                        {
+                            signalAction: {
+                                signal: 'POPUP_BACK'
+                            }
+                        },
+                        {
+                            customAction: {
+                                action: 'MELALI_TEST_PASSWORD'
+                            }
+                        }
+                    ]
+                ),
+                {
+                    name: t('settings.options.accountPassword.options.sfx'),
+                    icon: 'PLAY_CIRCLE',
+                    value: 'accountPasswordSfx'
+                }
+            ]
+        },
+        {
             name: t('settings.options.adBlock'),
             icon: 'DOLLAR_SIGN',
             value: 'enableAdBlock'

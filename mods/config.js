@@ -19,7 +19,7 @@ const defaultConfig = {
   enableDeArrowThumbnails: false,
   focusContainerColor: '#0f0f0f',
   routeColor: '#0f0f0f',
-  enableFixedUI: (window.h5vcc) ? false : true,
+  enableFixedUI: true,
   enableHqThumbnails: false,
   enableChapters: true,
   enableLongPress: true,
@@ -75,6 +75,9 @@ const defaultConfig = {
   enablePremiumMaxQuality: false,
   enableNonStopPlayback: true,
   enableHidePremiumUpsells: true,
+  enableAccountPassword: false,
+  accountPasswordCode: '1234',
+  accountPasswordSfx: true,
 };
 
 let localConfig;
