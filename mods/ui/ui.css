@@ -486,13 +486,6 @@ body.melali-login-active ytlr-app {
   transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1), opacity 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-/* Smooth Apple scroll curve ONLY on list rails (keeps 100% of YT native UI animations!) */
-body.melali-ios-motion ytlr-horizontal-list-renderer,
-body.melali-ios-motion ytlr-section-list-renderer,
-body.melali-ios-motion yt-virtual-list {
-  transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
-}
-
 @keyframes melaliIosModalPop {
   0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
   100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }

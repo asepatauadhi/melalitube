@@ -1,10 +1,28 @@
 import { configRead } from '../config.js';
 
-const style = document.createElement('style');
-let css = '';
+let style = null;
+
+function ensureStyleElement() {
+    if (style && document.head && document.head.contains(style)) return style;
+    if (!document.head) return null;
+    style = document.createElement('style');
+    style.id = 'melalitube-theme-css';
+    const existingStyle = document.querySelector('style[nonce]');
+    if (existingStyle) {
+        const nonce = existingStyle.nonce || existingStyle.getAttribute('nonce');
+        if (nonce) style.setAttribute('nonce', nonce);
+    }
+    document.head.appendChild(style);
+    return style;
+}
 
 function updateStyle() {
-    css = `
+    const el = ensureStyleElement();
+    if (!el) {
+        setTimeout(updateStyle, 60);
+        return;
+    }
+    el.textContent = `
     body:not(.melali-login-active) ytlr-guide-response yt-focus-container {
         background-color: ${configRead('focusContainerColor')};
     }
@@ -13,14 +31,7 @@ function updateStyle() {
         background-color: ${configRead('routeColor')} !important;
     }
 `;
-    const existingStyle = document.querySelector('style[nonce]');
-    if (existingStyle) {
-        existingStyle.textContent += css;
-    } else {
-        style.textContent = css;
-    }
-};
+}
 
-document.head.appendChild(style);
 updateStyle();
 export default updateStyle;

@@ -10,7 +10,9 @@ import { pipToFullscreen } from '../features/pictureInPicture.js';
 import getCommandExecutor from './customCommandExecution.js';
 import { t } from 'i18next';
 
-// Inject Melalitube CSS immediately so the startup/login screen is styled before <video> exists
+// Inject Melalitube CSS into its own <style> element (copying CSP nonce)
+// NEVER mutate YouTube's existing style[nonce].textContent, as doing so wipes
+// CSSOM insertRule() animation rules injected dynamically by YouTube TV!
 let melaliCssInjected = false;
 function injectMelaliCss() {
   if (melaliCssInjected) return;
@@ -19,15 +21,25 @@ function injectMelaliCss() {
     return;
   }
   melaliCssInjected = true;
+  try {
+    // One-time migration: ensure Cobalt users aren't stuck with enableFixedUI=true
+    if (window.h5vcc && !localStorage.getItem('melali_anim_clean_v210')) {
+      localStorage.setItem('melali_anim_clean_v210', '1');
+      if (configRead('enableFixedUI') === true) {
+        configWrite('enableFixedUI', false);
+      }
+    }
+  } catch (e) {}
+
+  const style = document.createElement('style');
+  style.id = 'melalitube-core-css';
   const existingStyle = document.querySelector('style[nonce]');
   if (existingStyle) {
-    existingStyle.textContent += css;
-  } else {
-    const style = document.createElement('style');
-    style.id = 'melalitube-core-css';
-    style.textContent = css;
-    document.head.appendChild(style);
+    const nonce = existingStyle.nonce || existingStyle.getAttribute('nonce');
+    if (nonce) style.setAttribute('nonce', nonce);
   }
+  style.textContent = css;
+  document.head.appendChild(style);
 }
 injectMelaliCss();
 

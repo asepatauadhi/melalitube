@@ -807,11 +807,6 @@ export default function modernUI(update, parameters) {
                     ]
                 },
                 {
-                    name: t('settings.options.uiSettings.options.iosAnimations'),
-                    value: 'enableIosAnimations',
-                    icon: 'TV',
-                },
-                {
                     name: t('settings.options.uiSettings.options.disableEnlargingThumbnails'),
                     value: 'disableEnlargingThumbnails',
                     icon: null,

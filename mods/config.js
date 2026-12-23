@@ -71,7 +71,6 @@ const defaultConfig = {
   disableEnlargingThumbnails: false,
   enableShrinkingThumbnails: false,
   hideRelatedVideosPlayer: false,
-  enableIosAnimations: true,
   enablePremiumMaxQuality: false,
   enableNonStopPlayback: true,
   enableHidePremiumUpsells: true,
