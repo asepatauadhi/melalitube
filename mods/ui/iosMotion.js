@@ -1,39 +1,25 @@
-// Melalitube Native Animation Restorer & iOS Smooth Curve Engine — by Adhi
-// Fixes YouTube TV Cobalt ARM32 disabling UI animations via `app-quality-root`
-// and upgrades list/shelf scroll easing without breaking native YouTube animations.
+// Melalitube Native Animation Restorer & Smooth Motion — by Adhi
+// CRITICAL FIX: On Cobalt (`window.h5vcc`), YouTube TV requires `app-quality-root`
+// to STAY on `document.body` so all native YouTube TV UI animations run at full quality!
+// Previously removing `app-quality-root` on Cobalt disabled all YouTube TV animations.
 
-import { configChangeEmitter, configRead } from '../config.js';
+import { configChangeEmitter, configRead, configWrite } from '../config.js';
 
-function restoreYouTubeNativeAnimations() {
-  try {
-    if (window.tectonicConfig) {
-      if (window.tectonicConfig.featureSwitches) {
-        window.tectonicConfig.featureSwitches.isLimitedMemory = false;
-        window.tectonicConfig.featureSwitches.enableAnimations = true;
-        window.tectonicConfig.featureSwitches.enableOnScrollLinearAnimation = true;
-        window.tectonicConfig.featureSwitches.enableListAnimations = true;
-      }
-      if (window.tectonicConfig.clientData) {
-        window.tectonicConfig.clientData.legacyApplicationQuality = 'full-animation';
-      }
-    }
-  } catch (e) {}
-
-  try {
-    if (document.body && document.body.classList.contains('app-quality-root')) {
-      document.body.classList.remove('app-quality-root');
-    }
-  } catch (e) {}
-}
-
-function applyIosMotionState(enabled) {
+function applyMotionState(enabled) {
   try {
     if (!document.body) {
-      setTimeout(() => applyIosMotionState(enabled), 100);
+      setTimeout(() => applyMotionState(enabled), 100);
       return;
     }
-    // Always restore YouTube's native UI animations so ARM32 Cobalt doesn't strip them
-    restoreYouTubeNativeAnimations();
+    // One-time migration: ensure Cobalt users aren't stuck with enableFixedUI=true
+    // (which strips `app-quality-root` and kills native YouTube TV animations on Cobalt!)
+    if (window.h5vcc && !localStorage.getItem('melali_anim_fix_v209')) {
+      localStorage.setItem('melali_anim_fix_v209', '1');
+      if (configRead('enableFixedUI') === true) {
+        configWrite('enableFixedUI', false);
+      }
+    }
+
     if (enabled) {
       document.body.classList.add('melali-ios-motion');
     } else {
@@ -42,43 +28,16 @@ function applyIosMotionState(enabled) {
   } catch (e) {}
 }
 
-function bootMotionEngine() {
-  try {
-    restoreYouTubeNativeAnimations();
-    applyIosMotionState(configRead('enableIosAnimations'));
-
-    // Re-apply once tectonicConfig finishes booting
-    let tries = 0;
-    const poll = setInterval(() => {
-      tries++;
-      restoreYouTubeNativeAnimations();
-      if ((window.tectonicConfig && window.tectonicConfig.featureSwitches) || tries > 20) {
-        clearInterval(poll);
-      }
-    }, 300);
-
-    // Prevent YouTube TV from re-attaching `app-quality-root` (which disables all animations)
-    const watchBody = () => {
-      if (!document.body) return setTimeout(watchBody, 120);
-      const obs = new MutationObserver(() => {
-        try {
-          if (document.body.classList.contains('app-quality-root')) {
-            document.body.classList.remove('app-quality-root');
-          }
-        } catch (e) {}
-      });
-      obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-    };
-    watchBody();
-  } catch (e) {}
-}
-
 configChangeEmitter.addEventListener('configChange', (event) => {
   try {
     if (event.detail && event.detail.key === 'enableIosAnimations') {
-      applyIosMotionState(Boolean(event.detail.value));
+      applyMotionState(Boolean(event.detail.value));
     }
   } catch (e) {}
 });
 
-setTimeout(bootMotionEngine, 0);
+setTimeout(() => {
+  try {
+    applyMotionState(configRead('enableIosAnimations'));
+  } catch (e) {}
+}, 0);

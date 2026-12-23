@@ -5,11 +5,11 @@ let css = '';
 
 function updateStyle() {
     css = `
-    ytlr-guide-response yt-focus-container {
+    body:not(.melali-login-active) ytlr-guide-response yt-focus-container {
         background-color: ${configRead('focusContainerColor')};
     }
 
-    #container {
+    body:not(.melali-login-active) #container {
         background-color: ${configRead('routeColor')} !important;
     }
 `;

@@ -1,7 +1,6 @@
 import { configWrite, configRead } from './config.js';
 import { enablePip } from './features/pictureInPicture.js';
 import modernUI, { optionShow } from './ui/settings.js';
-import { showCyberPasswordModal } from './ui/cyberPasswordLock.js';
 import { speedSettings } from './ui/speedUI.js';
 import { showToast, buttonItem, showModal, QrCodeRenderer, overlayPanelItemListRenderer, overlayMessageRenderer } from './ui/ytUI.js';
 import checkForUpdates from './features/updater.js';
@@ -246,12 +245,6 @@ function customAction(action, parameters) {
         case 'CLEAR_QUEUE':
             window.queuedVideos.videos = [];
             showToast('Melalitube', t('toasts.videoQueueCleared'));
-            break;
-        case 'MELALI_SET_PASSWORD':
-            showCyberPasswordModal('set');
-            break;
-        case 'MELALI_TEST_PASSWORD':
-            showCyberPasswordModal('preview');
             break;
         case 'CHECK_FOR_UPDATES':
             checkForUpdates(true);

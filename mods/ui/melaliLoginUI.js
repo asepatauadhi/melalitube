@@ -1,6 +1,7 @@
-// Melalitube Modern Login & Startup UI — Crafted by Adhi
-// Replaces initial login / "Who's watching?" heading with "nyen kel melali jani?"
-// and applies a modern dark atmospheric backdrop with scattered "Adhi" typography.
+// Melalitube Epic Fire & Adhi Login Screen — Crafted by Adhi
+// Fixes invisible login background by transparently lifting opaque YT wrapper ancestors,
+// renders 100% GPU-composited multi-layer fire flames + rising embers + scattered "Adhi",
+// rewrites login heading to "nyen kel melali jani?", and transitions out like butter (zero lag).
 
 const LOGIN_TEXT_TARGET = 'nyen kel melali jani?';
 
@@ -19,6 +20,7 @@ const LOGIN_HEADING_PATTERNS = [
 
 const LOGIN_CONTAINER_SELECTORS = [
   'ytlr-who-is-watching-renderer',
+  'ytlr-who-is-watching-page',
   'ytlr-account-selector',
   'ytlr-account-selector-renderer',
   'ytlr-sign-in-page-renderer',
@@ -38,50 +40,80 @@ const LOGIN_CONTAINER_SELECTORS = [
   '[idomkey*="signin"]'
 ];
 
-// Deterministic scattered "Adhi" layout across a 6x6 jittered grid (36 nodes)
-// Balanced coverage with varied sizes, angles, weights, and visual treatments.
+// Balanced scattered "Adhi" typographic field across the volcanic sky (28 nodes)
 const ADHI_SCATTER_NODES = [
-  { x: 4,  y: 6,  size: 2.8, rot: -18, style: 'outline', weight: 800, op: 0.14, delay: 0.0 },
-  { x: 19, y: 11, size: 1.5, rot: 14,  style: 'solid',   weight: 600, op: 0.10, delay: 1.2 },
-  { x: 36, y: 5,  size: 3.4, rot: -8,  style: 'crimson', weight: 900, op: 0.15, delay: 2.4 },
-  { x: 54, y: 9,  size: 1.8, rot: 22,  style: 'solid',   weight: 700, op: 0.09, delay: 0.7 },
-  { x: 71, y: 6,  size: 3.1, rot: -15, style: 'outline', weight: 800, op: 0.15, delay: 3.1 },
-  { x: 88, y: 12, size: 2.1, rot: 11,  style: 'crimson', weight: 700, op: 0.14, delay: 1.8 },
+  { x: 6,  y: 8,  size: 2.8, rot: -16, style: 'outline', weight: 800, op: 0.24, delay: 0.0 },
+  { x: 22, y: 12, size: 1.7, rot: 12,  style: 'gold',    weight: 700, op: 0.16, delay: 1.1 },
+  { x: 40, y: 7,  size: 3.4, rot: -8,  style: 'fire',    weight: 900, op: 0.22, delay: 2.2 },
+  { x: 59, y: 10, size: 2.0, rot: 18,  style: 'gold',    weight: 700, op: 0.15, delay: 0.7 },
+  { x: 76, y: 8,  size: 3.1, rot: -14, style: 'outline', weight: 800, op: 0.24, delay: 2.9 },
+  { x: 92, y: 14, size: 2.2, rot: 11,  style: 'fire',    weight: 800, op: 0.22, delay: 1.6 },
 
-  { x: 9,  y: 24, size: 1.6, rot: 19,  style: 'crimson', weight: 700, op: 0.13, delay: 2.1 },
-  { x: 25, y: 27, size: 3.8, rot: -22, style: 'outline', weight: 900, op: 0.12, delay: 0.5 },
-  { x: 44, y: 22, size: 1.4, rot: 9,   style: 'solid',   weight: 500, op: 0.08, delay: 3.6 },
-  { x: 62, y: 26, size: 2.6, rot: -12, style: 'solid',   weight: 800, op: 0.10, delay: 1.4 },
-  { x: 79, y: 21, size: 1.9, rot: 24,  style: 'outline', weight: 700, op: 0.13, delay: 2.9 },
-  { x: 92, y: 29, size: 3.2, rot: -16, style: 'solid',   weight: 900, op: 0.09, delay: 0.3 },
+  { x: 10, y: 28, size: 1.9, rot: 16,  style: 'fire',    weight: 700, op: 0.20, delay: 2.0 },
+  { x: 28, y: 26, size: 3.6, rot: -20, style: 'outline', weight: 900, op: 0.18, delay: 0.5 },
+  { x: 49, y: 24, size: 1.6, rot: 9,   style: 'gold',    weight: 600, op: 0.14, delay: 3.2 },
+  { x: 69, y: 27, size: 2.7, rot: -11, style: 'gold',    weight: 800, op: 0.16, delay: 1.3 },
+  { x: 88, y: 29, size: 3.0, rot: 19,  style: 'outline', weight: 800, op: 0.20, delay: 2.5 },
 
-  { x: 3,  y: 43, size: 3.6, rot: -11, style: 'solid',   weight: 900, op: 0.09, delay: 1.7 },
-  { x: 18, y: 46, size: 1.7, rot: 16,  style: 'outline', weight: 600, op: 0.14, delay: 2.8 },
-  { x: 33, y: 41, size: 2.3, rot: -25, style: 'crimson', weight: 800, op: 0.12, delay: 0.9 },
-  { x: 51, y: 45, size: 4.1, rot: 7,   style: 'outline', weight: 900, op: 0.10, delay: 3.4 },
-  { x: 69, y: 40, size: 1.5, rot: -19, style: 'solid',   weight: 600, op: 0.09, delay: 1.1 },
-  { x: 85, y: 47, size: 2.9, rot: 13,  style: 'crimson', weight: 800, op: 0.15, delay: 2.3 },
+  { x: 5,  y: 48, size: 3.3, rot: -12, style: 'gold',    weight: 900, op: 0.15, delay: 1.5 },
+  { x: 20, y: 49, size: 1.8, rot: 15,  style: 'outline', weight: 700, op: 0.22, delay: 2.7 },
+  { x: 37, y: 45, size: 2.4, rot: -22, style: 'fire',    weight: 800, op: 0.19, delay: 0.8 },
+  { x: 63, y: 46, size: 2.2, rot: 14,  style: 'outline', weight: 800, op: 0.20, delay: 1.9 },
+  { x: 82, y: 49, size: 3.2, rot: -15, style: 'fire',    weight: 900, op: 0.22, delay: 0.4 },
+  { x: 95, y: 46, size: 1.7, rot: 12,  style: 'gold',    weight: 600, op: 0.16, delay: 3.0 },
 
-  { x: 8,  y: 61, size: 2.2, rot: 21,  style: 'outline', weight: 700, op: 0.15, delay: 3.0 },
-  { x: 24, y: 64, size: 1.5, rot: -14, style: 'solid',   weight: 600, op: 0.09, delay: 0.6 },
-  { x: 40, y: 59, size: 3.3, rot: 12,  style: 'solid',   weight: 800, op: 0.08, delay: 2.0 },
-  { x: 58, y: 63, size: 1.9, rot: -23, style: 'crimson', weight: 700, op: 0.14, delay: 1.5 },
-  { x: 75, y: 58, size: 3.7, rot: 8,   style: 'outline', weight: 900, op: 0.12, delay: 3.8 },
-  { x: 91, y: 65, size: 1.6, rot: -17, style: 'solid',   weight: 600, op: 0.10, delay: 0.4 },
+  { x: 9,  y: 67, size: 2.5, rot: 17,  style: 'outline', weight: 800, op: 0.22, delay: 2.6 },
+  { x: 26, y: 69, size: 1.8, rot: -13, style: 'gold',    weight: 700, op: 0.15, delay: 0.6 },
+  { x: 45, y: 66, size: 3.0, rot: 10,  style: 'fire',    weight: 800, op: 0.18, delay: 1.8 },
+  { x: 67, y: 68, size: 2.1, rot: -19, style: 'fire',    weight: 700, op: 0.21, delay: 1.2 },
+  { x: 86, y: 66, size: 3.4, rot: 8,   style: 'outline', weight: 900, op: 0.20, delay: 3.4 },
 
-  { x: 5,  y: 79, size: 3.0, rot: -20, style: 'crimson', weight: 800, op: 0.15, delay: 1.9 },
-  { x: 21, y: 76, size: 2.5, rot: 15,  style: 'outline', weight: 800, op: 0.13, delay: 3.2 },
-  { x: 38, y: 81, size: 1.4, rot: -9,  style: 'solid',   weight: 500, op: 0.09, delay: 0.8 },
-  { x: 55, y: 77, size: 3.5, rot: 18,  style: 'crimson', weight: 900, op: 0.13, delay: 2.6 },
-  { x: 72, y: 82, size: 2.0, rot: -13, style: 'solid',   weight: 700, op: 0.10, delay: 1.0 },
-  { x: 87, y: 78, size: 3.1, rot: 20,  style: 'outline', weight: 800, op: 0.14, delay: 3.5 },
+  { x: 7,  y: 84, size: 2.8, rot: -18, style: 'fire',    weight: 800, op: 0.24, delay: 1.7 },
+  { x: 25, y: 86, size: 2.2, rot: 14,  style: 'outline', weight: 800, op: 0.22, delay: 2.9 },
+  { x: 46, y: 84, size: 1.9, rot: -9,  style: 'gold',    weight: 700, op: 0.18, delay: 0.9 },
+  { x: 66, y: 86, size: 2.9, rot: 16,  style: 'fire',    weight: 900, op: 0.22, delay: 2.3 },
+  { x: 84, y: 84, size: 2.3, rot: -12, style: 'gold',    weight: 700, op: 0.18, delay: 1.1 },
+  { x: 94, y: 87, size: 1.7, rot: 15,  style: 'outline', weight: 700, op: 0.20, delay: 3.1 }
+];
 
-  { x: 11, y: 92, size: 1.7, rot: 10,  style: 'solid',   weight: 600, op: 0.11, delay: 2.2 },
-  { x: 29, y: 90, size: 2.9, rot: -16, style: 'solid',   weight: 800, op: 0.09, delay: 0.2 },
-  { x: 47, y: 93, size: 2.1, rot: 14,  style: 'outline', weight: 700, op: 0.14, delay: 1.6 },
-  { x: 64, y: 91, size: 1.5, rot: -21, style: 'crimson', weight: 700, op: 0.14, delay: 2.7 },
-  { x: 80, y: 93, size: 2.7, rot: 9,   style: 'solid',   weight: 800, op: 0.09, delay: 0.5 },
-  { x: 94, y: 89, size: 1.8, rot: -12, style: 'outline', weight: 700, op: 0.13, delay: 3.3 }
+// 10 layered GPU-composited fire plumes across the bottom horizon
+const FIRE_PLUMES = [
+  { left: -4,  w: 24, h: 42, tier: 'back',  dur: 3.4, delay: 0.0 },
+  { left: 12,  w: 22, h: 48, tier: 'front', dur: 2.7, delay: 0.4 },
+  { left: 26,  w: 26, h: 44, tier: 'back',  dur: 3.8, delay: 0.9 },
+  { left: 40,  w: 20, h: 52, tier: 'core',  dur: 2.4, delay: 0.2 },
+  { left: 52,  w: 24, h: 46, tier: 'front', dur: 2.9, delay: 0.7 },
+  { left: 66,  w: 26, h: 50, tier: 'back',  dur: 3.5, delay: 1.2 },
+  { left: 79,  w: 22, h: 45, tier: 'core',  dur: 2.6, delay: 0.5 },
+  { left: 88,  w: 24, h: 40, tier: 'front', dur: 3.1, delay: 1.0 },
+  { left: 20,  w: 18, h: 36, tier: 'core',  dur: 2.2, delay: 1.4 },
+  { left: 60,  w: 18, h: 38, tier: 'core',  dur: 2.5, delay: 0.8 }
+];
+
+// 22 rising glowing fire sparks / embers (100% transform + opacity GPU only)
+const FIRE_EMBERS = [
+  { x: 5,  sz: 5, dur: 4.4, delay: 0.0, dx: 28 },
+  { x: 11, sz: 4, dur: 5.2, delay: 1.2, dx: -22 },
+  { x: 17, sz: 6, dur: 3.9, delay: 0.6, dx: 34 },
+  { x: 23, sz: 3, dur: 5.6, delay: 2.1, dx: -18 },
+  { x: 29, sz: 5, dur: 4.1, delay: 0.3, dx: 26 },
+  { x: 35, sz: 4, dur: 4.8, delay: 1.7, dx: -30 },
+  { x: 41, sz: 7, dur: 3.6, delay: 0.9, dx: 22 },
+  { x: 47, sz: 4, dur: 5.4, delay: 2.5, dx: -24 },
+  { x: 52, sz: 6, dur: 4.0, delay: 0.2, dx: 32 },
+  { x: 58, sz: 3, dur: 5.8, delay: 1.4, dx: -16 },
+  { x: 63, sz: 5, dur: 4.3, delay: 0.8, dx: 24 },
+  { x: 69, sz: 6, dur: 3.7, delay: 2.0, dx: -28 },
+  { x: 74, sz: 4, dur: 5.1, delay: 0.5, dx: 20 },
+  { x: 79, sz: 5, dur: 4.2, delay: 1.6, dx: -26 },
+  { x: 84, sz: 7, dur: 3.8, delay: 0.1, dx: 30 },
+  { x: 89, sz: 4, dur: 5.0, delay: 2.3, dx: -20 },
+  { x: 94, sz: 5, dur: 4.5, delay: 1.1, dx: -18 },
+  { x: 14, sz: 3, dur: 4.9, delay: 2.8, dx: 18 },
+  { x: 38, sz: 5, dur: 4.6, delay: 3.1, dx: -22 },
+  { x: 56, sz: 4, dur: 4.4, delay: 2.6, dx: 26 },
+  { x: 72, sz: 3, dur: 5.3, delay: 3.4, dx: -14 },
+  { x: 91, sz: 6, dur: 3.9, delay: 1.9, dx: -28 }
 ];
 
 function createMelaliSvgLogo() {
@@ -98,7 +130,7 @@ function createMelaliSvgLogo() {
   rect.setAttribute('width', '116');
   rect.setAttribute('height', '80');
   rect.setAttribute('rx', '22');
-  rect.setAttribute('fill', '#FF0000');
+  rect.setAttribute('fill', '#FF1800');
   svg.appendChild(rect);
 
   const mPath = document.createElementNS(ns, 'path');
@@ -108,7 +140,7 @@ function createMelaliSvgLogo() {
 
   const playPath = document.createElementNS(ns, 'path');
   playPath.setAttribute('d', 'M51 34l18 11-18 11V34z');
-  playPath.setAttribute('fill', '#FF0000');
+  playPath.setAttribute('fill', '#FF1800');
   svg.appendChild(playPath);
 
   return svg;
@@ -116,6 +148,8 @@ function createMelaliSvgLogo() {
 
 let bgElement = null;
 let isLoginActive = false;
+let exitTimeout = null;
+const liftedElements = new Map(); // element -> { bg, bgColor }
 
 function buildBackdropElement() {
   if (bgElement && document.body && document.body.contains(bgElement)) {
@@ -126,18 +160,20 @@ function buildBackdropElement() {
   root.id = 'melali-login-bg';
   root.setAttribute('aria-hidden', 'true');
 
-  const orbLayer = document.createElement('div');
-  orbLayer.className = 'melali-bg-orbs';
-  ['melali-orb melali-orb-1', 'melali-orb melali-orb-2', 'melali-orb melali-orb-3', 'melali-bg-grid'].forEach((cls) => {
-    const d = document.createElement('div');
-    d.className = cls;
-    orbLayer.appendChild(d);
-  });
-  root.appendChild(orbLayer);
+  // 1. Ambient Volcanic Heat Glow & Subtle Grid
+  const atmosphere = document.createElement('div');
+  atmosphere.className = 'melali-fire-atmosphere';
+  const heatGlow = document.createElement('div');
+  heatGlow.className = 'melali-heat-glow';
+  const grid = document.createElement('div');
+  grid.className = 'melali-bg-grid';
+  atmosphere.appendChild(heatGlow);
+  atmosphere.appendChild(grid);
+  root.appendChild(atmosphere);
 
+  // 2. Scattered "Adhi" Fiery Watermarks
   const scatterLayer = document.createElement('div');
   scatterLayer.className = 'melali-adhi-scatter';
-
   for (let i = 0; i < ADHI_SCATTER_NODES.length; i++) {
     const n = ADHI_SCATTER_NODES[i];
     const span = document.createElement('span');
@@ -154,6 +190,43 @@ function buildBackdropElement() {
   }
   root.appendChild(scatterLayer);
 
+  // 3. Multi-Layer GPU Fire Plumes along bottom horizon
+  const fireStage = document.createElement('div');
+  fireStage.className = 'melali-fire-stage';
+  for (let i = 0; i < FIRE_PLUMES.length; i++) {
+    const f = FIRE_PLUMES[i];
+    const plume = document.createElement('div');
+    plume.className = `melali-flame melali-flame-${f.tier}`;
+    plume.style.left = `${f.left}%`;
+    plume.style.width = `${f.w}vw`;
+    plume.style.height = `${f.h}vh`;
+    plume.style.animationDuration = `${f.dur}s`;
+    plume.style.animationDelay = `-${f.delay}s`;
+    fireStage.appendChild(plume);
+  }
+  const horizonGlow = document.createElement('div');
+  horizonGlow.className = 'melali-fire-horizon';
+  fireStage.appendChild(horizonGlow);
+  root.appendChild(fireStage);
+
+  // 4. Rising Fire Sparks / Embers
+  const emberLayer = document.createElement('div');
+  emberLayer.className = 'melali-ember-layer';
+  for (let i = 0; i < FIRE_EMBERS.length; i++) {
+    const e = FIRE_EMBERS[i];
+    const spark = document.createElement('span');
+    spark.className = 'melali-ember';
+    spark.style.left = `${e.x}%`;
+    spark.style.width = `${e.sz}px`;
+    spark.style.height = `${e.sz}px`;
+    spark.style.animationDuration = `${e.dur}s`;
+    spark.style.animationDelay = `-${e.delay}s`;
+    spark.style.setProperty('--ember-dx', `${e.dx}px`);
+    emberLayer.appendChild(spark);
+  }
+  root.appendChild(emberLayer);
+
+  // 5. Top-Left Melalitube Brand Pill & Bottom-Right Credit Pill
   const topBadge = document.createElement('div');
   topBadge.className = 'melali-brand-pill';
   topBadge.appendChild(createMelaliSvgLogo());
@@ -180,6 +253,59 @@ function buildBackdropElement() {
   return root;
 }
 
+// Make opaque fullscreen wrapper divs transparent so #melali-login-bg ALWAYS shines through!
+function makeElementTransparent(el) {
+  if (!el || el === document.body || el === document.documentElement || el.id === 'melali-login-bg') return;
+  if (el.closest && el.closest('#melali-login-bg')) return;
+  if (!liftedElements.has(el)) {
+    liftedElements.set(el, {
+      bg: el.style.getPropertyValue('background'),
+      bgPri: el.style.getPropertyPriority('background'),
+      bgColor: el.style.getPropertyValue('background-color'),
+      bgColorPri: el.style.getPropertyPriority('background-color')
+    });
+  }
+  el.style.setProperty('background', 'transparent', 'important');
+  el.style.setProperty('background-color', 'transparent', 'important');
+}
+
+function liftOpaqueLoginAncestors(anchorEl) {
+  // 1. Walk up from anchorEl to body making every ancestor transparent
+  let cur = anchorEl;
+  while (cur && cur !== document.body && cur !== document.documentElement) {
+    makeElementTransparent(cur);
+    cur = cur.parentElement;
+  }
+
+  // 2. Also clear any fullscreen opaque dark backdrop layer inside #container / ytlr-app
+  const vw = window.innerWidth || 1280;
+  const vh = window.innerHeight || 720;
+  const wrappers = document.querySelectorAll('#container, #container > *, ytlr-app, ytlr-app > *, ytlr-app > * > *, [class*="Page"], [class*="Background"], [class*="Backdrop"]');
+  for (let i = 0; i < wrappers.length; i++) {
+    const el = wrappers[i];
+    if (el.id === 'melali-login-bg' || (el.closest && el.closest('#melali-login-bg'))) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.width >= vw * 0.8 && rect.height >= vh * 0.8) {
+      const cs = window.getComputedStyle(el);
+      if (cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') {
+        makeElementTransparent(el);
+      }
+    }
+  }
+}
+
+function restoreLiftedAncestors() {
+  liftedElements.forEach((orig, el) => {
+    try {
+      if (orig.bg) el.style.setProperty('background', orig.bg, orig.bgPri);
+      else el.style.removeProperty('background');
+      if (orig.bgColor) el.style.setProperty('background-color', orig.bgColor, orig.bgColorPri);
+      else el.style.removeProperty('background-color');
+    } catch (e) {}
+  });
+  liftedElements.clear();
+}
+
 function isElementVisible(el) {
   if (!el || !el.getBoundingClientRect) return false;
   const style = window.getComputedStyle(el);
@@ -187,7 +313,7 @@ function isElementVisible(el) {
     return false;
   }
   const rect = el.getBoundingClientRect();
-  return rect.width > 100 && rect.height > 100;
+  return rect.width > 80 && rect.height > 80;
 }
 
 function isVideoActivelyPlaying() {
@@ -218,8 +344,8 @@ function findActiveLoginContainers() {
 }
 
 function rewriteLoginHeadings(scopeRoot) {
-  if (!scopeRoot) return false;
-  let matchedAny = false;
+  if (!scopeRoot) return null;
+  let matchedEl = null;
 
   const candidates = scopeRoot.querySelectorAll(
     'h1, h2, h3, yt-formatted-string, [class*="title"], [class*="Title"], [class*="header"], [class*="Header"], [class*="heading"], [class*="Heading"], [idomkey*="title"], [idomkey*="header"]'
@@ -235,30 +361,29 @@ function rewriteLoginHeadings(scopeRoot) {
 
     if (txt.toLowerCase() === LOGIN_TEXT_TARGET) {
       el.classList.add('melali-login-heading');
-      matchedAny = true;
+      if (!matchedEl) matchedEl = el;
       continue;
     }
 
     if (isLoginHeadingText(txt)) {
-      // Avoid replacing small sidebar/button labels like "Sign in" inside normal guide nav
       if (el.closest && el.closest('ytlr-guide-response, ytlr-guide-entry-renderer, ytlr-pivot-bar-renderer')) {
         continue;
       }
       el.textContent = LOGIN_TEXT_TARGET;
       el.classList.add('melali-login-heading');
-      matchedAny = true;
+      if (!matchedEl) matchedEl = el;
     }
   }
 
-  return matchedAny;
+  return matchedEl;
 }
 
 function detectLoginScreen() {
-  if (isVideoActivelyPlaying()) return { active: false, containers: [] };
+  if (isVideoActivelyPlaying()) return { active: false, containers: [], anchor: null };
 
   const containers = findActiveLoginContainers();
   if (containers.length > 0) {
-    return { active: true, containers };
+    return { active: true, containers, anchor: containers[0] };
   }
 
   const hash = (window.location.hash || '').toLowerCase();
@@ -269,11 +394,10 @@ function detectLoginScreen() {
     hash.includes('sign_in') ||
     hash.includes('signin')
   ) {
-    return { active: true, containers: [] };
+    return { active: true, containers: [], anchor: document.getElementById('container') };
   }
 
-  // Fallback: detect full-screen heading text when YouTube TV uses generic wrapper tags
-  const headings = document.querySelectorAll('h1, h2, yt-formatted-string, [class*="Title"], [class*="Header"]');
+  const headings = document.querySelectorAll('h1, h2, yt-formatted-string, [class*="Title"], [class*="Header"], [class*="title"]');
   for (let i = 0; i < headings.length; i++) {
     const h = headings[i];
     if (h.closest && h.closest('#melali-login-bg, ytlr-guide-response, ytlr-guide-entry-renderer, ytlr-watch-next-results')) {
@@ -288,22 +412,27 @@ function detectLoginScreen() {
       /^masuk\s+ke\s+youtube$/i.test(txt)
     ) {
       const rect = h.getBoundingClientRect();
-      if (rect.width > 40 && rect.height > 15 && rect.top < window.innerHeight * 0.55) {
-        return { active: true, containers: [] };
+      if (rect.width > 40 && rect.height > 14 && rect.top < window.innerHeight * 0.6) {
+        return { active: true, containers: [], anchor: h };
       }
     }
   }
 
-  return { active: false, containers: [] };
+  return { active: false, containers: [], anchor: null };
 }
 
 function updateMelaliLoginUI() {
   if (!document.body) return;
 
-  const { active, containers } = detectLoginScreen();
+  const { active, containers, anchor } = detectLoginScreen();
 
   if (active) {
+    if (exitTimeout) {
+      clearTimeout(exitTimeout);
+      exitTimeout = null;
+    }
     const bg = buildBackdropElement();
+    bg.classList.remove('melali-login-exiting');
     if (!document.body.contains(bg)) {
       document.body.insertBefore(bg, document.body.firstChild);
     }
@@ -311,18 +440,31 @@ function updateMelaliLoginUI() {
       document.body.classList.add('melali-login-active');
       isLoginActive = true;
     }
+    let headingAnchor = anchor;
     containers.forEach((c) => {
       c.classList.add('melali-login-surface');
-      rewriteLoginHeadings(c);
+      const m = rewriteLoginHeadings(c);
+      if (m) headingAnchor = m;
     });
-    rewriteLoginHeadings(document.body);
-  } else {
-    if (isLoginActive) {
-      document.body.classList.remove('melali-login-active');
-      isLoginActive = false;
-    }
-    if (bgElement && bgElement.parentNode) {
-      bgElement.parentNode.removeChild(bgElement);
+    const bodyMatch = rewriteLoginHeadings(document.body);
+    if (bodyMatch) headingAnchor = bodyMatch;
+
+    // Guarantee #melali-login-bg shines visibly behind every YouTube TV wrapper div!
+    liftOpaqueLoginAncestors(headingAnchor);
+  } else if (isLoginActive) {
+    isLoginActive = false;
+    document.body.classList.remove('melali-login-active');
+    restoreLiftedAncestors();
+
+    // Super-smooth cinematic fade-out transition when entering YouTube Home!
+    if (bgElement) {
+      bgElement.classList.add('melali-login-exiting');
+      exitTimeout = setTimeout(() => {
+        if (bgElement && bgElement.parentNode && !isLoginActive) {
+          bgElement.parentNode.removeChild(bgElement);
+        }
+        exitTimeout = null;
+      }, 540);
     }
   }
 }
@@ -336,12 +478,12 @@ function scheduleUpdate() {
     try {
       updateMelaliLoginUI();
     } catch (e) {}
-  }, 120);
+  }, 110);
 }
 
 function initMelaliLoginUI() {
   if (!document.body) {
-    setTimeout(initMelaliLoginUI, 150);
+    setTimeout(initMelaliLoginUI, 120);
     return;
   }
 
@@ -356,7 +498,7 @@ function initMelaliLoginUI() {
   });
 
   window.addEventListener('hashchange', scheduleUpdate);
-  setInterval(scheduleUpdate, 1000);
+  setInterval(scheduleUpdate, 750);
 }
 
 // Intercept InnerTube JSON responses for Who's Watching / Sign-In screens before first paint
@@ -391,7 +533,6 @@ export function patchMelaliLoginJson(obj, depth = 0) {
     }
   }
 
-  // Direct text checks on header/title objects
   if (obj.title && typeof obj.title === 'object') {
     maybeRewriteTextObj(obj.title);
   }
@@ -402,7 +543,6 @@ export function patchMelaliLoginJson(obj, depth = 0) {
   const keys = Object.keys(obj);
   for (let i = 0; i < keys.length; i++) {
     const k = keys[i];
-    // Skip huge unrelated arrays like streamingData or thumbnails
     if (k === 'streamingData' || k === 'formats' || k === 'adaptiveFormats' || k === 'thumbnails' || k === 'trackingParams') {
       continue;
     }
@@ -427,7 +567,7 @@ function maybeRewriteTextObj(field) {
   if (typeof field.simpleText === 'string' && isLoginHeadingText(field.simpleText)) {
     field.simpleText = LOGIN_TEXT_TARGET;
   } else if (Array.isArray(field.runs) && field.runs.length > 0) {
-    const joined = field.runs.map((r) => r && r.text ? r.text : '').join('').trim();
+    const joined = field.runs.map((r) => (r && r.text ? r.text : '')).join('').trim();
     if (isLoginHeadingText(joined)) {
       field.runs = [{ text: LOGIN_TEXT_TARGET }];
     }

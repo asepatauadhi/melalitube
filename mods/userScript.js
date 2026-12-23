@@ -15,7 +15,7 @@ import "./ui/speedUI.js";
 import "./ui/theme.js";
 import "./ui/iosMotion.js";
 import "./ui/melaliLoginUI.js";
-import "./ui/cyberPasswordLock.js";
+import "./ui/melaliMainLogo.js";
 import "./ui/settings.js";
 import "./ui/disableWhosWatching.js";
 import "./features/moreSubtitles.js";

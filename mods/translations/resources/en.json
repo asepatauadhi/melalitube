@@ -33,22 +33,6 @@
                     }
                 }
             },
-            "accountPassword": {
-                "title": "Melalitube Account Password Lock (Cyber Neon)",
-                "subtitle": "Protect account access with Cyber Neon PIN, SFX & Portal Morph",
-                "options": {
-                    "enable": "Enable Account Password Lock on Login",
-                    "setPassword": {
-                        "title": "Set / Change Account Password",
-                        "subtitle": "Open Cyber Neon keypad to create your 4–8 digit password"
-                    },
-                    "testLock": {
-                        "title": "Test Cyber Neon Lock & Morph Animation",
-                        "subtitle": "Preview the Cyber Neon UI, SFX & unlock morph sequence"
-                    },
-                    "sfx": "Enable Cyber Neon Internet SFX"
-                }
-            },
             "adBlock": "Melalitube AdBlocker (Block All Ads)",
             "sponsorblock": {
                 "title": "Melalitube SponsorSkip (Skip Sponsors)",
